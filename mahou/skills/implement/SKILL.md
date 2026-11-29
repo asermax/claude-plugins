@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Implements a change whose design and test design are settled, by delegating one subagent per repository with the full context: the tasks, the design notes, the test matrix rows for that repository, the repository rules and the report shape. Collects the results, then delegates the manual validation rows one repository at a time against the local system, fixing failures against previous decisions until every row passes, the round-based agentic review on the branches, and the design reconciliation. Use after test-design, before human-review.
+description: Implements a change whose design and test design are settled, by delegating one subagent per repository with the full context: the tasks, the design notes, the test matrix rows for that repository, the repository rules and the report shape. Collects the results, then delegates the manual validation rows one repository at a time against the local system, fixing failures against previous decisions until every row passes, the round-based agentic review on the branches, and the design reconciliation. Also takes a quick-change.md record from mahou:quick-change in place of the design and test design. Use after test-design or quick-change, before human-review.
 argument-hint: <the tasks, the design notes, the test matrices, the repositories and the branch name>
 ---
 
@@ -11,6 +11,8 @@ Load mahou:basics first. Then read `.mahou/implement.md` if present: it is where
 Takes a change the user has designed and test-designed and gets it written, one repository at a time, by subagents that receive everything a person joining the work would need. It composes the briefs, dispatches, relays what comes back, and delegates the passes that follow the code, in this order: the manual validation, which fixes what fails against previous decisions, the agentic review, and the consistency check, each to a subagent per repository.
 
 ## Opening
+
+When the input is a `quick-change.md` record from mahou:quick-change, load `references/quick-change.md`: it says what the record replaces in the steps below.
 
 1. **Collect the inputs.** The tasks when the project tracks them, the design notes, the test-design trees with their matrices, the repositories the change touches, the branch name, and the subagent model and effort the user wants. Ask for whatever is missing in one round; do not start a subagent without the matrix rows for its repository.
 

@@ -23,7 +23,7 @@ Each skill does one job; when a skill needs a second job, it becomes two skills.
 3. **Report what you found, not what you assume.** When something is missing, say it is missing. Do not fill the gap with a plausible guess.
 4. **Never commit or push as a side effect.** A skill whose entire job is committing, invoked directly by the user, is the exception, because that invocation is the consent.
 5. **One job.** If the work in front of you has grown a second job, stop and say so rather than quietly doing both.
-6. **Never volunteer next steps.** Answer what was asked, then stop. Do not close a report with work the user did not request: no "still outstanding", no "you may also want to", no queue of follow-ups. If something blocks the job in front of you, state it in one line as a fact. Everything else waits until they ask.
+6. **Never volunteer next steps.** Answer what was asked, then stop. Do not close a report with work the user did not request: no "still outstanding", no "you may also want to", no queue of follow-ups. If something blocks the job in front of you, state it in one line as a fact. Everything else waits until they ask. A skill that hands off to another as part of one workflow, such as mahou:quick-change running mahou:implement once the user approves its record, is the exception, because the approval is the consent.
 
 ## Code
 

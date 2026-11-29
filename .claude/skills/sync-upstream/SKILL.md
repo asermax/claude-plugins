@@ -65,7 +65,7 @@ These are the only paths to consider when comparing upstream against this plugin
 That repo holds more skills than these two. Ignore the rest — the collection is opinionated toward Effect and Cloudflare TypeScript work, and it vendors its own copies of Matt Pocock's skills. Only add another one when the user asks for it by name.
 
 **From `~/workspace/random/cursor-plugins/pstack/skills/`:**
-- `unslop/SKILL.md` → `superpowers/skills/unslop/SKILL.md` (manual merge — the plugin copy carries four locally added patterns and a local method)
+- `unslop/SKILL.md` → `superpowers/skills/unslop/SKILL.md` (manual merge — the plugin copy carries six locally added patterns and a local method)
 - `statechart/SKILL.md` (and `references/`) → `mahou/skills/spike/references/strategies/model-check.md` (conceptual merge only — see Type 8)
 
 `cursor/plugins` is a monorepo of Cursor plugins, and `pstack` alone ships around forty skills (the `principle-*` family, `tdd`, `architect`, `why`, `swarm`, and more), plus other plugins at the repo root. Only `unslop` and `statechart` are tracked. Ignore everything else unless the user asks for a specific skill by name.
@@ -96,7 +96,7 @@ Plugin-side customizations to be aware of:
 
 - **All skills**: use the `superpowers:` namespace prefix for any cross-skill reference
 - **systematic-debugging**: removed references to skills not bundled here (`defense-in-depth`, `condition-based-waiting`, `verification-before-completion`)
-- **unslop**: six locally added patterns at the end of `### Plain speech` (34 to 39), local sentences added to upstream's 16 (slogan lead-ins) and 32 (artifacts that talk), a locally rewritten `## Process` and `## How to scan` (a two-round pass: the first round finds, the second verifies the first's fixes survived), a local `### Prompts` with a scan template and a verification template, plus a local frontmatter: no `disable-model-invocation` and a description scoped to document writing — always a manual merge, never a copy
+- **unslop**: six locally added one-line patterns at the end of the list under `## Patterns to detect and fix` (34 to 39), local sentences added to upstream's 16 (slogan lead-ins) and 32 (artifacts that talk), a locally rewritten `## Process` and `## How to scan` (a two-round pass: the first round finds, the second verifies the first's fixes survived), a local `### Prompts` with a scan template and a verification template, plus a local frontmatter: no `disable-model-invocation` and a description scoped to document writing — always a manual merge, never a copy
 
 Suggested format:
 
@@ -228,7 +228,7 @@ diff ~/workspace/random/cursor-plugins/pstack/skills/unslop/SKILL.md \
      ~/workspace/asermax/claude-plugins/superpowers/skills/unslop/SKILL.md
 ```
 
-The six local patterns sit at the end of the `### Plain speech` section, after upstream's own 32 (Mannered prose) and 33 (Over-compression):
+Since the 2026-11-29 sync upstream writes every rule as a one-line imperative, with no examples and no section headings, and the local patterns follow the same form. The local file keeps a `## Patterns to detect and fix` heading over the list, because the scan prompt in `### Prompts` points at it. The six local patterns sit at the end of that list, after upstream's own 32 (metaphor) and 33 (whole sentences):
 
 - **34. Describing the message instead of writing it** — spans that refer to the text (its parts, their count, their order, that something is arriving) rather than to the subject, at any position in a sentence, plus headings that count items rather than naming them. Upstream has no equivalent.
 - **35. Restating what you just said** — a second pass over an idea at the same level of detail, adding nothing. Upstream's 16 covers one narrow instance of it (a bold lead restating its own line), so check whether upstream has widened 16 before assuming 35 is still needed.

@@ -4,7 +4,7 @@ description: Analyzes a small change or a bug fix in the context of the project 
 argument-hint: <the requirement or issue, and the repositories it touches>
 ---
 
-Load mahou:basics first, then mahou:docs, mahou:design-tree and mahou:lookup. The tree, the rounds, the question format, proposals, answers and the end of the questioning come from `design-tree` and apply here as written, except its Facts rule during the reading below. Then load mahou:shape, mahou:design, mahou:program-design and mahou:test-design for what each part of the record holds and the level it stays at; their procedures (the opening, one branch at a time, the approvals between branches, the recording) do not run here. Then read `.mahou/quick-change.md` if present.
+Load mahou:basics first, then mahou:docs, mahou:design-tree and mahou:lookup. The tree, the rounds, the question format, proposals, answers and the end of the questioning come from `design-tree` and apply here as written, except its Facts rule during the reading below. Then load mahou:shape, mahou:design, mahou:program-design and mahou:test-design for the work each part of a branch does; their procedures around that work (the opening, one branch at a time, the approvals between branches, the recording) do not run here. Then read `.mahou/quick-change.md` if present.
 
 # Quick change
 
@@ -41,12 +41,12 @@ The change leaves this skill's scope when it needs a decision that matches a typ
 
 **Problem.** What the source asks for, in its terms. For a bug: the reproduction row with its result and the path to its report, and the cause.
 
-**One section per branch.** A branch is an area of the change, and a small change usually has one. Each branch holds four parts:
+**One section per branch.** A branch is an area of the change, and a small change usually has one. Each branch holds four parts. Each part runs its stage skill's work on the branch, abridged to the scope of the change, and records it the way that skill records it:
 
-- **Behaviour**: the branch as `shape` settles it, at the level its "What a question is here" section sets.
-- **Design**: the branch as `design` settles it, its type picked from the Types table and rendered in that type's representation once its leaves settle.
-- **Program design**: the representations from `program-design`'s Representations section that the branch needs, always including the module list, at the level its The level section sets.
-- **Tests**: per repository, a matrix built as `test-design`'s Matrix step and its Dropping rows and deleting existing tests section say, so `implement` reads it the same way.
+- **Behaviour**: the branch as `shape` works it.
+- **Design**: the branch as `design` works it.
+- **Program design**: the branch as `program-design` works it, always with the module list.
+- **Tests**: per repository, the branch as `test-design` works it, so `implement` reads it the same way.
 
 **Docs.** The notes the change touches with what each needs, and the notes read and found untouched, as `design`'s Recording section, step 1, gives them.
 

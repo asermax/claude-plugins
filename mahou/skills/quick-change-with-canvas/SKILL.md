@@ -4,7 +4,7 @@ description: Runs the quick-change skill on a canvas instead of in the chat. Eac
 argument-hint: <the requirement or issue, and the repositories it touches>
 ---
 
-Load mahou:quick-change first, then mahou:canvas. Then load mahou:shape-with-canvas, mahou:design-with-canvas, mahou:program-design-with-canvas and mahou:test-design-with-canvas for how each part of a branch is drawn; their procedures and their limits on open questions do not apply here. Then read `.mahou/quick-change-with-canvas.md` if present.
+Load mahou:quick-change first, then mahou:canvas. Then load mahou:shape-with-canvas, mahou:design-with-canvas, mahou:program-design-with-canvas and mahou:test-design-with-canvas for how each part of a branch is drawn, then mahou:fast-track. The four canvas stage skills run under the rules of mahou:fast-track here. Then read `.mahou/quick-change-with-canvas.md` if present.
 
 # Quick change with canvas
 
@@ -15,7 +15,7 @@ The document is `canvas/quick-change.tldr.json` in the change's scratch folder, 
 ## The canvas
 
 - **Problem**, an `area` at the top left: what the source asks for. For a bug, the reproduction row with its result, the evidence from its report, and the cause's code as a `code-snippet` mock with the lines that cause the bug marked.
-- **One column per branch**, to the right of the problem, with the branch's parts stacked top to bottom: the behaviour as `shape-with-canvas` draws a branch, the design as `design-with-canvas` draws a branch, the program design as `program-design-with-canvas` draws its parts, and the tests as `test-design-with-canvas` draws a branch, its specs in `canvas/specs.js`. Copy each settled matrix into `quick-change.md`.
+- **One column per branch**, to the right of the problem, with the branch's parts stacked top to bottom: behaviour, design, program design and tests. Draw each part as its canvas stage skill draws its whole stage, abridged to the scope of the change: `shape-with-canvas`, `design-with-canvas`, `program-design-with-canvas` and `test-design-with-canvas`. Copy each settled part into `quick-change.md`.
 - **Docs**, under the problem: one card per note with what it needs, and one card listing the notes found untouched.
 - **Git branch**, under the docs: the branch name per repository.
 

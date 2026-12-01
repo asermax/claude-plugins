@@ -82,7 +82,7 @@ The body carries the context the user needs to decide, and every piece of it is 
 
 - What the decision is about.
 - Which earlier answers bear on it, and how. If Q3 settled that the value is derived at request time, a question about where it is stored says so.
-- Which other parts of the system the answer will change, whether they are already in the tree or not.
+- Which other parts of the system the answer will change, whether they are already in the tree or not. A part you would have to look up to name follows Facts: say inside the question that you lack it and offer the lookup.
 - What the loading skill's source (a ticket, a document) says about it, when it says anything.
 
 The body carries nothing about which answers exist. Each of these proposes an answer and none belongs in a question:

@@ -68,4 +68,4 @@ With the record approved, check the scratch folder as mahou:basics says under St
 
 ## What this skill is not
 
-It writes no code, no tests and no docs, and commits nothing. It does not decide a behaviour, a code choice or an expected outcome for the user.
+It writes no code, no tests and no docs, and commits nothing itself: the code, the tests and the commits come from mahou:implement, which runs once the record is approved. It does not decide a behaviour, a code choice or an expected outcome for the user.

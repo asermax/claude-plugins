@@ -35,7 +35,7 @@ Files changed on both sides are where conflicts will come from. No files in comm
 
 ## Step 3: Rebase
 
-`git rebase origin/<base>`. Resolve conflicts by understanding both sides: read the incoming commit to see what it was doing, not just the markers. When a conflict is genuinely ambiguous, stop and ask rather than picking the reading that produces less work.
+Record the branch's tip and its merge base with the old base before moving anything (`git rev-parse HEAD`, `git merge-base HEAD origin/<base>`); Step 4 compares against them. Then `git rebase origin/<base>`. Resolve conflicts by understanding both sides: read the incoming commit to see what it was doing, not just the markers. When a conflict is genuinely ambiguous, stop and ask rather than picking the reading that produces less work.
 
 If the base changed a lockfile, reinstall dependencies before running anything. A suite that fails on a missing import after a rebase is usually this and not the rebase.
 
@@ -45,7 +45,7 @@ Run the repository's linters and test suite.
 
 When the branch carries more than one commit, check out each one and run the suite against it. A history that only passes at the tip cannot be bisected, and a rebase is where that breaks without anyone noticing. When it is a single commit, the tip is the whole branch and one run covers it.
 
-Confirm the content survived: `git diff` between the pre-rebase tip and the new one should be empty. Anything else is a conflict resolved wrongly, so report the difference rather than explaining it away.
+Confirm the branch's own changes survived: `git range-diff <old-merge-base>..<old-tip> origin/<base>..HEAD` should show every commit as unchanged, apart from the ones whose conflicts Step 3 resolved. A plain `git diff` between the two tips is not empty whenever the base gained commits, because it also shows everything the base brought in. A commit that changed without conflicting, or changed beyond the hunks its resolution touched, means the replay went wrong, so report the difference rather than explaining it away.
 
 ## Step 5: Report
 

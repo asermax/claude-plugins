@@ -6,6 +6,9 @@ const FRAME_MS = 25
 // The pause a step waits when its call passes none; window.canvas.pause reads and sets it for the session
 export const pauses = { default: 500 }
 
+// On while a batch draws, so its steps land at once instead of one by one
+const batching = { on: false }
+
 const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms))
 
 // The cursor other tabs see follows this tab's pointer, which edits made through the API never move
@@ -23,6 +26,10 @@ const glideTo = async (editor: Editor, target: VecLike) => {
 export const stepOf =
   (editor: Editor) =>
   async (at: TLShapeId | VecLike | null, change: () => unknown, pause?: number) => {
+    if (batching.on) {
+      return change()
+    }
+
     const target = typeof at === 'string' ? editor.getShapePageBounds(at)?.center : at
 
     if (target != null) {
@@ -35,3 +42,14 @@ export const stepOf =
 
     return result
   }
+
+// Runs a drawing the user reads only once it is finished: every step inside it lands at once
+export const batch = async <T>(draw: () => Promise<T> | T): Promise<T> => {
+  batching.on = true
+
+  try {
+    return await draw()
+  } finally {
+    batching.on = false
+  }
+}

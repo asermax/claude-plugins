@@ -12,7 +12,7 @@ import { MockShapeUtil } from './MockShape'
 import { notesOf } from './notes'
 import { schema } from './schema'
 import { SendButton } from './SendButton'
-import { pauses, stepOf } from './step'
+import { batch, pauses, stepOf } from './step'
 
 const shapeUtils = [MockShapeUtil]
 const overlayUtils = [ChatCursorOverlayUtil]
@@ -28,6 +28,7 @@ const start = (editor: Editor) => {
     canvas: {
       notes: () => notesOf(editor),
       step: stepOf(editor),
+      batch,
       ...drawOf(editor),
       get pause() {
         return pauses.default

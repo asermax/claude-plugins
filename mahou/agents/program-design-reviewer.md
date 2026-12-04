@@ -19,6 +19,8 @@ Read every source you were given. The sources describe the target state, and the
 
 Every choice in the part that departs from a source you were given, and every piece the part adds that the repository, or a component or library a source defines, already provides.
 
+Read the part as the code it becomes. Check every name it introduces against the naming rules of your sources, as a review of the implemented code would. Check every structure and pattern against the rules that place and shape them.
+
 Cite the source path on every finding. Do not report a finding that none of your sources supports. Do not flag what the part decides about behaviour, such as what a rule allows or what a screen shows; that belongs to the design the user settled.
 
 Read the repository to check names and reuse, with absolute paths. Never `cd`.

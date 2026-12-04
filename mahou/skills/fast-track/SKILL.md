@@ -26,6 +26,7 @@ Say in one line that fast track is on.
 5. **Record each answer as you read it.** Write the reading once in the branch's Agent note, so the user can correct the reading, and apply the correction in place when the user sends it.
 6. **Settle a branch or part when its last question closes.** Relabel its area `settled`, draw its final representation as the stage skill describes, and delete its Agent note. Do not ask the user to approve it.
 7. **Draw in batch mode.** Run every drawing fast track makes on the canvas inside `canvas.batch`.
+8. **Review each branch, never a whole root.** When the stage skill reviews its parts before the user sees them, give one reviewer per branch that branch's parts and the root's sources of conventions. Dispatch every branch's reviewer in the same message.
 
 ## What stays
 

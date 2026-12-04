@@ -13,6 +13,8 @@ Subagents that run at the same time on one machine compete for it when each runs
 
 Write the wrapper into the change's scratch folder, in the folder of the skill that runs the subagents, such as `implement/heavy.sh`, and make it executable. The lock file sits next to it.
 
+The wrapper runs each command on at most half of the machine's cores, counted with `nproc` and never fewer than 2. It runs the command at the lowest CPU and IO priority, so the machine stays usable while the command runs.
+
 ```bash
 #!/usr/bin/env bash
 # Runs one heavy command at a time across every subagent of the run (linters, typecheck, tests, installs,
@@ -20,8 +22,9 @@ Write the wrapper into the change's scratch folder, in the folder of the skill t
 set -euo pipefail
 
 LOCK=<absolute path of the scratch folder>/<skill folder>/heavy.lock
+CPUS="${HEAVY_CPUS:-$(( $(nproc) / 2 > 2 ? $(nproc) / 2 : 2 ))}"
 
-exec flock --verbose "$LOCK" "$@"
+exec flock --verbose "$LOCK" taskset -c "0-$((CPUS - 1))" nice -n 19 ionice -c 3 "$@"
 ```
 
 Run it once with a command that does nothing heavy, such as `heavy.sh echo ok`, and check that it prints the lock line and the output.

@@ -44,12 +44,15 @@ export const stepOf =
   }
 
 // Runs a drawing the user reads only once it is finished: every step inside it lands at once
+// A helper that batches its own drawing can run inside an outer batch, so the end of the inner one must not end the outer
 export const batch = async <T>(draw: () => Promise<T> | T): Promise<T> => {
+  const outer = batching.on
+
   batching.on = true
 
   try {
     return await draw()
   } finally {
-    batching.on = false
+    batching.on = outer
   }
 }

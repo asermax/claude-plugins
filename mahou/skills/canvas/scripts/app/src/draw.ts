@@ -1,6 +1,6 @@
 import { createShapeId, toRichText, type Editor, type TLCreateShapePartial, type TLDefaultColorStyle, type TLShape, type TLShapeId, type VecLike } from 'tldraw'
 import { definitionOf } from './MockShape'
-import { stepOf } from './step'
+import { batch, stepOf } from './step'
 
 type Place = { x: number; y: number; w: number }
 
@@ -1214,8 +1214,9 @@ export const drawOf = (editor: Editor) => {
 
 
   // One flow of a test design: its parts in call order, each part's variables as cards under it. A store is measured
-  // from its own data-root, so a card under it never covers its title or caption
-  const partsDrawing = async (name: string, { x, y, label, parts, arrows, into }: PartsSpec) => {
+  // from its own data-root, so a card under it never covers its title or caption. Drawn in one batch like
+  // classificationTree, since the user reads the flow only once it is whole
+  const partsDrawing = (name: string, { x, y, label, parts, arrows, into }: PartsSpec) => batch(async () => {
     const place = exists(name) ? bounds(name) : { x: x!, y: y! }
 
     await area(name, { x: place.x, y: place.y, w: parts.length * (PART_WIDTH + PART_GAP) - PART_GAP + 120, h: 400, label, into })
@@ -1247,7 +1248,7 @@ export const drawOf = (editor: Editor) => {
     }
 
     await fit(name)
-  }
+  })
 
   return {
     id,

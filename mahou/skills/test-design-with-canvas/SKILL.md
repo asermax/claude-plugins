@@ -27,7 +27,7 @@ Tell the user to tick or cross out cards with sticky notes or by voice.
 
 ## Each root's flow is a parts drawing
 
-Once the user has ticked the roots, draw each root's flow with `canvas`'s `partsDrawing`, under the map, as an `area` labelled `<letter> · <flow> (<package or deployable>) · parts and states`. Keep the spec as data in a script in the canvas folder.
+Once the user has ticked the roots, draw each root's flow with `canvas`'s `partsDrawing`, under the map, as an `area` labelled `<letter> · <flow> (<package or deployable>) · parts and states`. Keep the spec as data in a script in the canvas folder, and run the review `test-design` asks for on that spec before drawing it.
 
 - **Draw each kind of part with its own shape:** a module of code as a box, a store as a cylinder with a short title and its location as the caption, an external service as a cloud, and an agent or a person as an ellipse. Number the arrows in the order the call runs and label each with its action.
 - **Draw each part's variables as cards under it**, titled with the category: `INPUT`, `STATE`, `RESPONSE`, `OUTPUT`. Write the variable's name on the card and its values as bullets, each with `→` and the outcome it leads to. Color a card orange when the tests vary its variable, grey when the variable stays fixed, green for an output and red for a refusal. Put an output card under the side that receives it.
@@ -49,6 +49,8 @@ window.testDesignSpecs = {
   a1: { label: 'A·1 <entry point> · proposed', root: '<entry point>\ngiven <input>', classifications: [], rows: [] },
 }
 ```
+
+Before drawing the branches, dispatch the reviews `test-design` asks for, one per branch on its spec, all in one message, and apply what holds to the specs. Say in the root's Agent note what the reviews changed and which findings you left out, with why.
 
 Load the file into the canvas tab and draw each branch with `classificationTree(name, testDesignSpecs[name], …)`. When a branch changes, such as a row turned manual or a partition added, edit its spec, then draw it again with the same name and print the record again. End each label with ` · <status>` (`proposed`, `settled`): the script reads the status from it.
 

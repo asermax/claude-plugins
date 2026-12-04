@@ -81,8 +81,8 @@ A question states what is undecided and stops. It does not list the ways it coul
 The body carries the context the user needs to decide, and every piece of it is required when it exists:
 
 - What the decision is about.
-- Which earlier answers bear on it, and how. If Q3 settled that the value is derived at request time, a question about where it is stored says so.
-- Which other parts of the system the answer will change, whether they are already in the tree or not. A part you would have to look up to name follows Facts: say inside the question that you lack it and offer the lookup.
+- Which earlier answers bear on it, and how. If Q3 settled that the value is derived at request time, a question about where the value is stored states that Q3 settled it. Name an earlier answer with its content next to its number, such as "as Q3 settled (the value is derived at request time)", never the bare number, so the user does not have to look it up.
+- Which other parts of the system the answer will change, including parts not yet in the tree. Describe them inside the situation the question explains (see How a question reads). A part you would have to look up to name follows Facts: say inside the question that you lack it and offer the lookup.
 - What the loading skill's source (a ticket, a document) says about it, when it says anything.
 
 The body carries nothing about which answers exist. Each of these proposes an answer and none belongs in a question:
@@ -103,7 +103,7 @@ When the user asks for the options or for your opinion, give the facts and the c
 When the user has to read a question twice to parse it, they spend the round working out what it asks instead of deciding.
 
 - The title names the thing being decided in plain words: the field, the record, the step. "What the handler does with the record's `<field>`", not "The `<thing>` the record keeps after a `<operation>`". A title built from the mechanism makes the user reconstruct what the title refers to.
-- The body first says what the thing is: what the field holds, where its value comes from, why that value and the new one can differ. Then what is undecided, then why it matters.
+- The body explains the decision and asks it, scoped to what the user needs to decide. Open with the thing itself: what it is, where it comes from and what the settled leaves make true about it. Then explain what the thing's current state leads to for the people and the parts of the system involved, inside the explanation and not in a closing list. End on the question. Keep the body short and include only the points that would change the answer. Add a concrete case, a reference point, a small table or a diagram when prose alone makes the user hold several parts at once. Use a diagram for where something runs, in what order or across which boundary, and a table to compare several things on the same points. Keep a case to a few lines. Describe only what is in place, and cut any sentence stating that nothing handles a case. Choose the order and the wording for each question so the user understands the decision on the first read. Before sending, cut any closing sentence that lists what the answer decides, changes or affects.
 
 Give the user the context they need to decide, beyond the facts. Use these when the question calls for them:
 

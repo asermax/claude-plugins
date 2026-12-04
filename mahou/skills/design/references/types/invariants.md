@@ -36,4 +36,6 @@ A table, one row per rule:
 
 Under the table, write prose that names the rules this branch added and gives the model check's result: which rules held, within which bounds, and where its findings and model are stored.
 
+Rules carry no numbers or ids; each is named by its sentence.
+
 At recording, each rule becomes one line in the project's invariants note, in the section for its kind, with a link to the note that explains the rule; the table and the model check's result go to that explaining note.

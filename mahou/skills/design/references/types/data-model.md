@@ -20,12 +20,17 @@ It does not cover how a value gets there, who reads it or what happens when the 
 
 A partial ER diagram: the entities the change touches, with only the new or altered fields on entities that already exist and the full field list on entities the change creates. Relations appear when a new entity is involved. Field comments carry nullability, not key lists. The prose says which entities already existed and which the change creates.
 
+Each enum gets its own entity listing its valid values, even though the enum is not a table. Name the entity after the enum in UPPER_SNAKE, such as `ORDER_STATUS`, and write one attribute row per value as `enum <value>`. Link the entity that uses the enum to it with `}o--||`, labelled with the field name. The field keeps the type `enum`, and its comment names the enum type, such as `"OrderStatus"`.
+
 ```mermaid
 erDiagram
+    direction LR
     ORDER ||--o{ ORDER_NOTE : has
+    ORDER }o--|| ORDER_STATUS : "status"
     ORDER {
         json attribution "nullable"
         datetime confirmed_at "nullable"
+        enum status "OrderStatus"
     }
     ORDER_NOTE {
         int id PK
@@ -34,6 +39,11 @@ erDiagram
         text body
         datetime created_at
     }
+    ORDER_STATUS {
+        enum pending
+        enum confirmed
+        enum cancelled
+    }
 ```
 
-Under the diagram, prose in one or two paragraphs per entity: the fields, their type and nullability, the keys of a structured value and what each means, when a field is empty, who validates it, and what it is for. No bullets unless the keys are many. No mention of the fields the entity already has, even when one of them served as the model for the new one.
+Under the diagram, one short part per entity: one or two sentences on what the entity is, then one list item per field, `<field>`: its meaning, when it is empty, who validates it and what it is for, with the keys of a structured value nested under it. A rule that spans fields is its own item at the end. No mention of the fields the entity already has, even when one of them served as the model for the new one.

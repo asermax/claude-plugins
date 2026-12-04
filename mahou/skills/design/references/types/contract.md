@@ -58,6 +58,8 @@ flowchart TD
 
 Interface and outputs: one flowchart per member, captioned `<member> · <when it is called>`. The caller and the component sit at the two ends. The call is a solid arrow from the caller, through a braces box holding what the call sends, to the component. The return is a dashed arrow labelled `returns` from the component, through a braces box holding what comes back, to the caller. A member that returns nothing has no return arrow. Each braces box lists its interface's name, then one line per field with its type, then in parentheses what the values mean. A value nested in another gets its own braces box, joined to its parent by a plain line. Style each flowchart with superpowers:mermaid's palette.
 
+In the note, the prose comes first and the member flowcharts go under one heading titled Interfaces, in calling order, each under its caption.
+
 ```mermaid
 flowchart LR
   caller@{ shape: rect, label: "Caller" } -->|"create"| inp@{ shape: braces, label: "CreateParams

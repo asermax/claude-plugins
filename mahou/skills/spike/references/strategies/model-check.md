@@ -6,7 +6,7 @@ Each round writes or changes a TLA+ model of the states, runs the TLC model chec
 
 ## Running TLC
 
-The strategy needs TLC. Look for it on the machine before the first round: a `tlc` command on the `PATH`, or a `tla2tools.jar` together with a `java` command, run as `java -cp tla2tools.jar tlc2.TLC`. When neither is found, offer the user to install it, and install it only once they agree.
+The strategy needs TLC. Look for it on the machine before the first round. TLC comes either as a `tlc` command on the `PATH` or as a `tla2tools.jar` run with `java -cp <path>/tla2tools.jar tlc2.TLC`. A package or an editor extension usually puts the jar outside the `PATH`. Also look in the places installs usually go: the packages the system's package manager lists as installed, the shared Java folders such as `/usr/share/java` and `/usr/local/share/java`, `/opt`, the user's local data folder such as `~/.local/share`, and the folders of editor extensions that bundle TLA+, such as the TLA+ extension for VS Code. Check each place with its own command, so a place that does not exist does not stop the others. When none of them has TLC, offer the user to install it, and install it only once they agree.
 
 Run TLC with one worker, so a path reads the same on every run.
 

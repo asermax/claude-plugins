@@ -1,6 +1,7 @@
 # References
 
 - [`absurd`](absurd/INDEX.md): Absurd (`absurd-sdk`), a durable job queue and workflow engine that keeps its state in Postgres, used to spawn background jobs in the app's own transaction and run them as checkpointed, retried workflows from TypeScript or Python
+- [`alchemy`](alchemy/INDEX.md): running Alchemy stacks locally and in tests: what a test stage costs, sharing stages and reusing their Worker bundles, and how Alchemy's Cloudflare provider runs Workers and D1 locally
 - [`cloudflare`](cloudflare/INDEX.md): running jobs, gates, agents, containers and data on Cloudflare's platform
 - [`css`](css/INDEX.md): computing the layout CSS will produce, such as grid auto-fill column counts or a text's width from a glyph advance table, before the browser lays it out, and which font weight a static-face design really draws
 - [`dates`](dates/INDEX.md): grouping instants by the viewer's local day, writing day titles, and converting between typed local times and UTC instants

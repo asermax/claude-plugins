@@ -1,6 +1,6 @@
 ---
 name: work-through-pending
-description: Works through a list of pending items with the user one at a time on a canvas. The canvas has a progress card, the active item drawn with everything needed to decide it, a pending area for what waits on the user, and a column of settled items to the side. Each settled item that needs work goes to a delegated subagent right away, up to three at once, and each subagent's commits get a code review. Use when a list of open items, findings or decisions needs working through with the user.
+description: Works through a list of pending items with the user one at a time on a canvas. The canvas has a progress card, the active item drawn with everything needed to decide it, a pending area for what waits on the user, and a column of settled items to the side. Each settled item that needs work goes to a delegated subagent right away, up to three at once, and one code review runs over every item's commits once every item is built. Use when a list of open items, findings or decisions needs working through with the user.
 ---
 
 Load mahou:basics first, then mahou:canvas. Then read `.mahou/work-through-pending.md` if present.
@@ -19,7 +19,7 @@ Order the items by priority, most important first, and show that order on the pr
 
 The document is `canvas/pending.tldr.json` in the change's scratch folder. Its title names what the items come from. It holds four regions:
 
-- **Progress card**, at the top left. It lists every item in priority order, each with its id, a short title and a mark: ⬜ not started, 👉 open in the working spot, 🛠️ settled and a subagent is working on it, ✅ done (built and reviewed), 🚫 left as is. The card ends with a legend that explains each mark in those words. A worked item carries its commits next to its mark: the implementation's commits while a subagent works on the item, then the review's commits. An Agent note beside the card says how the canvas works: each item opens in the working spot, the user answers with sticky notes or by voice, and settled items move to the right.
+- **Progress card**, at the top left. It lists every item in priority order, each with its id, a short title and a mark: ⬜ not started, 👉 open in the working spot, 🛠️ settled and a subagent is working on it, ✅ done (built), 🚫 left as is. The card ends with a legend that explains each mark in those words. A worked item carries its commits next to its mark. An Agent note beside the card says how the canvas works: each item opens in the working spot, the user answers with sticky notes or by voice, and settled items move to the right.
 - **Pending area**, under the progress card. It holds everything waiting on the user other than the active item: a proposed docs change, a question a subagent raised, a commit the user has to confirm. Each entry carries its whole content, such as the full diff, the code or the text, so the user decides from the entry alone. An entry leaves the area once the user settles it.
 - **Working spot**, beside the progress card. The active item is an area here, and every new item opens in this same place, so the user never moves around the canvas to find it.
 - **Settled column**, far to the right, under a title. Settled items' areas sit here, each labelled `<id> · <title> · settled: <decision> · <status>`. The status in the label reads "subagent working" while a subagent works on the item, then lists the item's commits.
@@ -51,7 +51,7 @@ When the user settles an item:
 
 ## The subagents
 
-Start each subagent with the delegation mechanism the session offers, from a folder where the plugin's skills load. Run at most three at once and queue the rest; start a queued subagent when a running one finishes. A code review counts as one of the three. Keep `queue.md` in the change's scratch folder with what is running, queued and done, each with its brief's path and its commits.
+Start each subagent with the delegation mechanism the session offers, from a folder where the plugin's skills load. Run at most three at once and queue the rest; start a queued subagent when a running one finishes. Keep `queue.md` in the change's scratch folder with what is running, queued and done, each with its brief's path and its commits.
 
 Load mahou:parallel-agents-lock before the first subagent and give every brief its rule.
 
@@ -65,7 +65,7 @@ Each brief carries:
 - Never ask; decide where the brief is silent and list each decision in the report.
 - The report as the final message: commits, changes per file, tests with their names, the tail of the checks, docs proposals, decisions, and what is left unresolved.
 
-When a subagent reports, close it, record its commits on the progress card and in `queue.md`, and start its code review: a new subagent that loads mahou:agentic-review and runs it over the first subagent's commits, under the same rules. Give it its own ledger folder, `agentic-review/<item>/`, so reviews running side by side do not overwrite each other. When the review reports, record its commits and mark the item ✅.
+When a subagent reports, close it, record its commits on the progress card and in `queue.md`, and mark the item ✅.
 
 Put every docs change a subagent proposes in the pending area, with its full text or diff. Apply it once the user approves it, and commit it only on the user's explicit go-ahead.
 
@@ -73,4 +73,4 @@ When a subagent asks something through a dialog, read the dialog and put the que
 
 ## Ending
 
-When every item is settled and every subagent has reported, give the user the list of items with their decisions and commits, and what is left in the pending area. Then stop the canvas.
+When every item is settled and every subagent has reported, start one code review: a subagent that loads mahou:agentic-review and runs it over every commit the items produced, under the same rules as the item subagents. Its ledger goes in `agentic-review/pending/`. When it reports, record its commits on the progress card and in `queue.md`. Then give the user the list of items with their decisions and commits, and what is left in the pending area. Then stop the canvas.

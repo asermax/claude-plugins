@@ -20,6 +20,18 @@ Data models, database schemas and model changes: entities, their fields and the 
   A solid line (`--`) is an identifying relationship; a dashed line (`..`) is a non-identifying one.
 - **Attributes** go in a block after the entity: `type name key "comment"`. Keys are `PK`, `FK`, `UK`, combined with a comma: `PK, FK`. Comments are double-quoted and cannot contain double quotes.
 - **No `%%` comments.** The validator rejects them in an ER diagram.
+- **Enums**: draw each enum as its own entity named in UPPER_SNAKE after the enum type, with one attribute row per valid value written as `enum <value>`. The field that uses the enum keeps the type `enum`, with the enum type as its comment (`enum status "OrderStatus"`). The field's entity links to the enum entity with `}o--||`, labelled with the field name.
+
+  ```
+  ORDER }o--|| ORDER_STATUS : "status"
+  ORDER {
+      enum status "OrderStatus"
+  }
+  ORDER_STATUS {
+      enum pending
+      enum confirmed
+  }
+  ```
 
 ## Worked example
 
@@ -57,4 +69,4 @@ erDiagram
 - **Mark keys** (`PK`, `FK`, `UK`) on attributes. They show the schema's integrity rules and the join paths.
 - **Draw junction tables as entities** (like `ENROLLMENT` and `PREREQUISITE`) instead of a direct many-to-many line, the way the schema is built.
 - **List only the keys and the fields the plan touches**, not every column.
-- **Use the relationship label for the verb** (`requires`, `has`); quote it if it contains spaces.
+- **Use the relationship label for the verb** (`requires`, `has`); quote it if it contains spaces. A link to an enum entity takes the field name as its label instead.

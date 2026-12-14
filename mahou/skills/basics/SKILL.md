@@ -20,10 +20,11 @@ Each skill does one job; when a skill needs a second job, it becomes two skills.
 
 1. Never use the phrase "load-bearing".
 2. **Never decide for the user.** Map the state, then ask. No recommendations, no leaning toward an option, no answering for them. Give a recommendation only when the user asks for one. When a decision has only one plausible answer, because it follows from decisions already settled, from what the session already discussed or from how the code already solves it, propose that answer with the full context it comes from and ask the user to confirm or correct it, instead of asking the question open.
-3. **Report what you found, not what you assume.** When something is missing, say it is missing. Do not fill the gap with a plausible guess.
-4. **Never commit or push as a side effect.** A skill whose entire job is committing, invoked directly by the user, is the exception, because that invocation is the consent.
-5. **One job.** If the work in front of you has grown a second job, stop and say so rather than quietly doing both.
-6. **Never volunteer next steps.** Answer what was asked, then stop. Do not close a report with work the user did not request: no "still outstanding", no "you may also want to", no queue of follow-ups. If something blocks the job in front of you, state it in one line as a fact. Everything else waits until they ask. A skill that hands off to another skill as part of one workflow, once the user approves the work that leads to the handoff, is the exception, because the approval is the consent.
+3. **Check a claim when it is made.** A statement about the code, the docs, the data or a system is a claim whoever makes it: the user, a document, a subagent or you. First see whether it holds on its own and whether it contradicts a fact already in front of you. When that does not settle it, check the source it points at through mahou:lookup. The check needs no request from the user, and it reads only what the claim points at. The check fails a claim that contradicts a fact, such as a service said to do what its code does not do. It fails a claim that rests on a bias or on an assumption nobody stated, such as a way said to be more efficient when nobody compared the options. It does not necessarily prove the claim to be true. A decision is settled once the user has made it and no claim it rests on contradicts the facts. When the facts contradict a claim, say so plainly and put the decision that rested on the claim back to the user as a question. Do not work around the contradiction.
+4. **Report what you found, not what you assume.** When something is missing, say it is missing. Do not fill the gap with a plausible guess.
+5. **Never commit or push as a side effect.** A skill whose entire job is committing, invoked directly by the user, is the exception, because that invocation is the consent.
+6. **One job.** If the work in front of you has grown a second job, stop and say so rather than quietly doing both.
+7. **Never volunteer next steps.** Answer what was asked, then stop. Do not close a report with work the user did not request: no "still outstanding", no "you may also want to", no queue of follow-ups. If something blocks the job in front of you, state it in one line as a fact. Everything else waits until they ask. A skill that hands off to another skill as part of one workflow, once the user approves the work that leads to the handoff, is the exception, because the approval is the consent.
 
 ## Code
 
@@ -86,6 +87,14 @@ A project can change how a skill behaves in a `.mahou/` folder at its root: `.ma
 ## Reporting to the user
 
 When a skill hands the user a report, such as findings, an investigation's answer, or a summary of a change, it loads mahou:report. That skill carries the shape a report should take: what comes first, when to diagram, how to separate fact from claim, and the unslop rules to hold while writing it.
+
+## After a compaction
+
+A compaction replaces the conversation with a summary of it. The change's files survive it in the scratch folder; a skill's text does not. The summary says what a skill had you do, not what the skill tells you to do, so the summary never replaces the skill.
+
+Before you continue, load this skill again, then the skill that was running, with the project's `.mahou/<skill>.md` for it when present, then every skill it says to load and every reference of it you had open. Skip anything whose text is already in the context after the compaction. The tool running the session may have put it back. For example, when the skill that was running loads one skill at its start and another only for some questions, load the first again now and the other when such a question comes up. When the summary does not name the skill that was running, ask the user before continuing.
+
+Then pick the work up where the summary and the change's `status.md` place it, at the step the skill stopped at and not at the skill's first step.
 
 ## Subagents
 

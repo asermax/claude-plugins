@@ -34,7 +34,7 @@ Include uncommitted changes on both sides (`git status --short`). Then diff ever
 
 ## Pairs
 
-Every skill and agent present under the same path on both sides is a same-name pair. Compare `skills/` and `agents/` with a loop over the file list and print the count of differing lines per file, plus the files present on one side only.
+Every skill present under the same path on both sides is a same-name pair, the `-agent` skills included; neither side defines agents since 2026-12-14 on the mahou side. Compare `skills/` with a loop over the file list and print the count of differing lines per file, plus the files present on one side only.
 
 Renamed pairs:
 
@@ -44,9 +44,9 @@ Renamed pairs:
 | `skills/commit-changes/` | `dev/skills/commit-changes/` (mahou's is a condensed rewrite; port single rules, never the file) |
 | `skills/create-pull-request/` | `dev/skills/create-pull-request/` (same) |
 | `skills/write-documentation/`, `skills/docs/` | `docs/skills/doc-writing/`, `docs/skills/doc-basis/` (Notion-specific except for display and placement rules) |
-| `agents/code-scout.md`, `agents/docs-scout.md` | `dev/agents/repo-scout.md`, `dev/agents/doc-scout.md` |
-| `agents/conventions-reviewer.md` | `experimental-dev/agents/standards-reviewer.md` |
-| `agents/documentation-reviewer.md` | `docs/agents/design-doc-validator.md` |
+| `skills/code-scout-agent/`, `skills/docs-scout-agent/` | `skills/repo-scout-agent/`, `skills/doc-scout-agent/` |
+| `skills/conventions-reviewer-agent/` | `experimental-dev/skills/standards-reviewer-agent/` |
+| `skills/documentation-reviewer-agent/` | `docs/skills/design-doc-validator-agent/` |
 | `skills/distill-to-wiki/` | `experimental-dev/skills/distill-to-dev-standards/` (see Deliberate divergences) |
 | `superpowers/skills/unslop/` rules 16, 32 and 34 to 39 | `docs/skills/unslop/` rules 15, 29 and 30 to 34 (16 is Filadd's 15, 32 is 29, 34 is 30, 35 is 31, 36 is 32, 38 is 33, 39 is 34; Filadd has no 37) |
 | `superpowers/skills/mermaid/` | `experimental-dev/skills/mermaid/` (Filadd keeps the Notion shape whitelist, see Deliberate divergences) |
@@ -72,7 +72,7 @@ These differences are expected and are never sync items:
 | a task tracker declared in `.mahou/implement.md`, `tasks` | the Board, `scope-tasks`, `Estado` |
 | `superpowers:unslop` | `filadd-docs:unslop`, `filadd-docs:unslop-pass` |
 | `superpowers:mermaid` | `filadd-experimental-dev:mermaid` |
-| `code-scout`, `docs-scout`, `researcher` | `code-search`, `doc-search`, `data-search`, a general-purpose subagent |
+| `code-scout-agent`, `docs-scout-agent`, `researcher-agent` | `code-search`, `doc-search`, `data-search`, a general-purpose subagent |
 | inline clone-or-pull steps | `prepare-repo` |
 | the project's own release process | `release-repo` |
 | `.mahou/validate.md`, the project's setup | `local-services` |
@@ -102,6 +102,11 @@ Leave these as they are unless the user asks:
 - `distill-to-wiki` and `distill-to-dev-standards` (paired 2026-11-13) differ in where findings land. mahou splits them into global and local wiki entries and offers a local override for a contradiction; Filadd has one store, so every finding is a `dev-standards` guide section, guide or template, and a contradiction is ruled include or fix the code only. Filadd's adds templates for repeated boilerplate, prepares each repository through `prepare-repo`, and says out loud that its drafts edit `plugins/dev/`. Neither proposes `project-knowledge` or invariants entries. `codebase-surveyor` is the same file on both sides apart from the dispatching skill and `AGENTS.md` versus `CLAUDE.md`.
 
 - The linter pairing (ported 2026-11-27): Filadd keeps two references in `distill-to-dev-standards`, `frontend.md` and `backend.md`, each naming its shared lint package, its presets and its sync files. mahou keeps one generic `distill-to-wiki/references/linter.md` that writes to the linter of the project the session works in, asks whether to add one when the project has none, and lets the agent decide which item kinds carry a check, `learn` pointing at it for every kind. A change to the shared rules (kinds of check, when a check does not fit, blast radius) syncs; the package names, presets and file lists stay Filadd-only.
+
+- Agent skill form (since 2026-12-14): mahou's agent skills are the moved agent files, with the frontmatter in the skill form and the body as it was, in the second person. experimental-dev's are rewritten in the imperative with no role description, and its scouts differ in structure from mahou's. Port a rule between them, never the wording.
+- The claim rule in `basics` (mahou rule 3, Filadd rule 2) routes the check through each side's own lookup: `mahou:lookup` with its agent skills, and `lookup` with the search skills. A claim check needs no request from the user on either side.
+- `prototype`'s build from real components (since 2026-12-14): experimental-dev ships `scripts/build.mjs` and `references/vite-build.md` for Vite, Panda CSS and its UI packages. mahou ships neither; its agent builds its own rig from the project's stack and records it in the project's `.mahou/prototype.md`.
+- unslop (settled 2026-12-14): both copies carry the same rules under the same numbers, except that Filadd's leaves out 17 and 18, sentence case headings and decorative emojis, which keep their numbers free, and carries rule 21, no cutoff disclaimers, which this side removed. Filadd's documents keep emoji headings.
 
 When a new divergence is settled during a sync, add it here.
 
@@ -133,4 +138,4 @@ Set the date under Last synced to today. Commit nothing and bump no version on e
 
 ## Last synced
 
-2026-12-10
+2026-12-14

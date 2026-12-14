@@ -22,7 +22,18 @@ Read the reference for the variant the loading skill asks for, and follow it in 
 
 ## The file
 
-One HTML file, written to the change's scratch folder at `prototypes/`, per the convention in mahou:basics, with its CSS and script inline and no external dependencies, no build step and no framework. It keeps the same path on every round.
+One HTML file per prototype, written to the change's scratch folder at `prototypes/<name>.html`, per the convention in mahou:basics. It keeps the same path on every round.
+
+Write the file by hand, with its CSS and script inline and no external dependencies, no build step and no framework, for the visual-direction prototypes and for a screen element with no frontend project installed locally.
+
+For a screen element, build the file from the project's real components when the change targets a frontend project that is installed locally. Read `.mahou/prototype.md` when present: it carries the project's prototype rig. When it is absent, build the rig from the project's stack:
+
+- Read how the project builds and styles its screens: its bundler configuration, its CSS pipeline, its component library, and the style imports and providers its own entry sets up.
+- Keep the rig's sources in `prototypes-src/` in the change's scratch folder: one entry per screen at `prototypes-src/<name>.tsx`, and `prototypes-src/shared.tsx` for the chrome and the fixed example data that screens share.
+- Build each entry against the project's installed `node_modules` into `prototypes/<name>.html`, as one self-contained file.
+- Mount the entry synchronously, so the DOM and the control strip's buttons exist when an iframe's `load` event fires. Both Plannotator and mahou:canvas's `html` mock read them then.
+
+Once the first build works, write the rig to `.mahou/prototype.md`: the build command, the style imports, the providers and the theme wrapper the entry needs, and the UI packages to import. Tell the user what you wrote.
 
 Open the file with Plannotator, backgrounded, every round:
 
@@ -36,6 +47,6 @@ Example data is one fixed set, used by every alternative and every state, so the
 
 The screen shows only what the product would show. Put text that explains the prototype or the design to the reader in the text above the controls or in an alternative's line. Examples are who sees an element and what a control is for.
 
-A new prototype starts from the prototypes already settled for the same product in the change's `prototypes/` folder. It reuses their header, menus, titles, components, badges, palette, icons, logo and fonts as they are, and changes only what the new element needs. When a subagent builds it, the subagent's prompt names those files as the base.
+A new prototype starts from the prototypes already settled for the same product in the change's `prototypes/` folder. It reuses their header, menus, titles, components, badges, palette, icons, logo and fonts as they are, and changes only what the new element needs. A prototype built from real components starts instead from the sources in the change's `prototypes-src/`: it imports the shared chrome and the example data from `prototypes-src/shared.tsx`, and changes only what the new screen needs. When a subagent builds it, the subagent's prompt names those files as the base.
 
 The file is the loading skill's to use once the rounds end; what becomes of it is that skill's concern.

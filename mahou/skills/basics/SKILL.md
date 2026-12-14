@@ -47,7 +47,7 @@ Paths are relative to the repository's root; when the output spans several repos
 
 ## Scratch folder
 
-Every artifact a skill produces for the user and keeps between rounds goes under `.scratch/<change-slug>/` in the project's root, never under `/tmp`: a design handoff, a prototype, a draft, a research file. One directory named after the current change, holding the files the skill writes: `handoff.md`, `design.md`, `research.md`, a `prototypes/` folder, a `reports/` folder, a `test-design/` folder, a `spikes/` folder, whatever the skill defines. A skill that reopens a file reopens it from there, so the folder survives compaction, restarts and the next day. Throwaway files that are not to be reused, such as a diagram written only to validate it, may still use `/tmp`.
+Every artifact a skill produces for the user and keeps between rounds goes under `.scratch/<change-slug>/` in the project's root, never under `/tmp`: a design handoff, a prototype, a draft, a research file. One directory named after the current change, holding the files the skill writes: `handoff.md`, `design.md`, `research.md`, a `prototypes/` folder (and `prototypes-src/` for the sources of prototypes built from real components), a `reports/` folder, a `test-design/` folder, a `spikes/` folder, whatever the skill defines. A skill that reopens a file reopens it from there, so the folder survives compaction, restarts and the next day. Throwaway files that are not to be reused, such as a diagram written only to validate it, may still use `/tmp`.
 
 Skills say "the change's scratch folder" and name only the path inside it.
 

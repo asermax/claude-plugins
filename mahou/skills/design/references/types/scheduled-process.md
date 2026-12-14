@@ -23,7 +23,7 @@ When reading cannot settle whether a rule holds while runs overlap or while anot
 
 ## Representation
 
-One flowchart, left to right, from the user's action to what they see after the process acts: the wait as a `delay`, the job as an `st-rect`, the state it leaves as a `cyl`, the screens as `rect`, and a dotted edge for the user coming back. The prose under the diagram says what starts the process, how it picks its records, what it does to each one and why the wait has that length.
+One flowchart, left to right, from the user's action to what they see after the process acts: the wait as a `delay`, the job as an `st-rect`, the state it leaves as a `cyl`, the screens as `rect`, and a dotted edge for the user coming back. Shapes follow the Palette section of superpowers:mermaid's `references/flowchart.md`. The prose under the diagram says what starts the process, how it picks its records, what it does to each one and why the wait has that length.
 
 ```mermaid
 flowchart LR

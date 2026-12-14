@@ -1,6 +1,6 @@
 ---
 name: changeset
-description: Loaded by other skills to establish which change is under review: the repositories, the base it is measured against, and the diff composed from them.
+description: "Loaded by other skills to establish which change is under review: the repositories, the base it is measured against, and the diff composed from them."
 user-invocable: false
 ---
 

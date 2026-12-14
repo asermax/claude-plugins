@@ -1,7 +1,7 @@
 ---
 name: create-pull-request
 description: Opens a pull request from a branch in one repository, detecting its base from commit distance and writing the title and body from every commit on the branch. Use when a branch is ready for review and the user asks for the pull request.
-argument-hint: [repo-path] [branch-name]
+argument-hint: "[repo-path] [branch-name]"
 ---
 
 Load mahou:basics first. Then read `.mahou/create-pull-request.md` if present.

@@ -1,7 +1,7 @@
 ---
 name: address-pr-review
 description: Works the review left on an open pull request. Fetches the live threads, verifies each finding against the code, settles them with the user, applies what they approve, then commits, pushes and resolves the threads. Use when a reviewer, a person or a bot, has commented on a PR. Typed by the user, or run by mahou:land when a review arrives.
-argument-hint: [pr-number]
+argument-hint: "[pr-number]"
 ---
 
 Load mahou:basics first. Then read `.mahou/address-pr-review.md` if present.

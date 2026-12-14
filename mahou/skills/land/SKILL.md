@@ -1,7 +1,7 @@
 ---
 name: land
 description: Takes a change from its branches to merged pull requests across one or more repositories, in the order that keeps production safe. Runs release-check first, opens every pull request, babysits them in parallel through review and rebase until they are merged, then walks the confirmed order, watching each merge's CI run and waiting for the user's production confirmation before the next; the release follows each project's own process. Use when the code is written, reviewed locally and ready to ship.
-argument-hint: [repo-path ...]
+argument-hint: "[repo-path ...]"
 ---
 
 Load mahou:basics first. Then read `.mahou/land.md` if present.

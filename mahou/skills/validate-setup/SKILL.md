@@ -1,7 +1,7 @@
 ---
 name: validate-setup
 description: Writes and keeps up `.mahou/validate.md`, the file mahou:validate reads to bring a project's system up, drive it, capture evidence and clean up, with one file per feature under `.mahou/validate/features/`. Learns each part from the repository, asks only what the repository does not show, and proves the file by driving one feature end to end. Re-run on an existing file to check it against the repository and a live pass. Use when a project has no `.mahou/validate.md`, or when validation keeps stumbling on how the system runs.
-argument-hint: [upkeep]
+argument-hint: "[upkeep]"
 disable-model-invocation: true
 ---
 

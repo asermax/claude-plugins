@@ -1,6 +1,6 @@
 ---
 name: tasks
-description: Turns a settled design and its test-design trees into the tracker's task list: proposes new tasks, reshapes stale ones, drops superseded ones, and writes them through whatever mechanism the project declares, whether Linear, GitHub issues, or a local markdown file. The user settles every task. Use after the design is recorded, before mahou:implement
+description: "Turns a settled design and its test-design trees into the tracker's task list: proposes new tasks, reshapes stale ones, drops superseded ones, and writes them through whatever mechanism the project declares, whether Linear, GitHub issues, or a local markdown file. The user settles every task. Use after the design is recorded, before mahou:implement"
 ---
 
 Load mahou:basics first. Then read `.mahou/tasks.md` if present.

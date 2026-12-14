@@ -1,7 +1,7 @@
 ---
 name: rebase
 description: Brings a branch up to date with its base by fetching, rebasing, resolving, and verifying, then reports what moved. Never pushes.
-argument-hint: [repo-path]
+argument-hint: "[repo-path]"
 ---
 
 Load mahou:basics first. Then read `.mahou/rebase.md` if present.

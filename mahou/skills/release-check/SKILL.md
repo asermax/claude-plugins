@@ -1,7 +1,7 @@
 ---
 name: release-check
 description: Finds what breaks when the repositories of a change are released in a given order, and gives the order that breaks nothing. Compares each branch with the deployed version on both sides of every service boundary, including services the change does not touch, and runs code-blast-radius alongside. Use before opening the pull requests of a change that touches more than one repository, or one that other services or a distributed client depend on.
-argument-hint: [repo-path ...]
+argument-hint: "[repo-path ...]"
 ---
 
 Load mahou:basics first. Then read `.mahou/release-check.md` if present.

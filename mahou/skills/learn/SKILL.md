@@ -1,7 +1,7 @@
 ---
 name: learn
 description: The author's tool for growing the plugin from real sessions. When the user asks what the session has to teach, it collects the points where the session generated friction or changed the behavior of the flow that was running, gives a take on each, and drafts what the user picks. When the user names what to build, it works that ask directly from the current context. A mixed ask gets both. Produces new or iterated skills, agent skills, wiki entries and local .mahou files, and the linter checks for the rules they state.
-argument-hint: [what to build from this session]
+argument-hint: "[what to build from this session]"
 disable-model-invocation: true
 ---
 

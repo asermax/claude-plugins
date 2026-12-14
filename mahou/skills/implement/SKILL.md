@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Implements a change whose design and test design are settled, by delegating one subagent per repository with the full context: the tasks, the design notes, the test matrix rows for that repository, the repository rules and the report shape. Collects the results, then delegates the manual validation rows one repository at a time against the local system, fixing failures against previous decisions until every row passes, the round-based agentic review on the branches, and the design reconciliation. Also takes a quick-change.md record from mahou:quick-change in place of the design and test design. Use after test-design or quick-change, before human-review.
+description: "Implements a change whose design and test design are settled, by delegating one subagent per repository with the full context: the tasks, the design notes, the test matrix rows for that repository, the repository rules and the report shape. Collects the results, then delegates the manual validation rows one repository at a time against the local system, fixing failures against previous decisions until every row passes, the round-based agentic review on the branches, and the design reconciliation. Also takes a quick-change.md record from mahou:quick-change in place of the design and test design. Use after test-design or quick-change, before human-review."
 argument-hint: <the tasks, the design notes, the test matrices, the repositories and the branch name>
 ---
 

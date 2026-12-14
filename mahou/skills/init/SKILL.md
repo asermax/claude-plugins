@@ -1,6 +1,6 @@
 ---
 name: init
-description: Seed a docs folder the project then owns: a charter, one folder per kind of note with its own index, and a note template. Re-run it later to add a folder. Use when a project has no docs charter yet, or when mahou:write-documentation or mahou:explore report the docs are not set up.
+description: "Seed a docs folder the project then owns: a charter, one folder per kind of note with its own index, and a note template. Re-run it later to add a folder. Use when a project has no docs charter yet, or when mahou:write-documentation or mahou:explore report the docs are not set up."
 disable-model-invocation: true
 ---
 

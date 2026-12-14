@@ -1,7 +1,7 @@
 ---
 name: distill-to-wiki
 description: Surveys a project's codebase, one repository or several, for the technologies it uses, the conventions it repeats and the architectural decisions that shape it, compares each with the global and local wiki, and proposes new entries, iterations and contradictions for the user to rule on, each rule paired with its check in the project's linter where one fits. It surveys the whole codebase by default, or the part the user names. Writes only wiki entries and their linter changes.
-argument-hint: [repositories, folders, technologies or a question to scope the survey]
+argument-hint: "[repositories, folders, technologies or a question to scope the survey]"
 disable-model-invocation: true
 ---
 

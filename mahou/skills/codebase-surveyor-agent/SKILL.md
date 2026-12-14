@@ -1,8 +1,8 @@
 ---
-name: codebase-surveyor
-description: Surveys one part of one repository for the technologies it uses, the conventions it repeats and the architectural decisions that shape it, and returns them as proposals with evidence. Dispatched by mahou:distill-to-wiki. Makes no edits.
-tools: Read, Grep, Glob, Bash(git:*), Bash(ls:*), Bash(find:*)
-model: sonnet
+name: codebase-surveyor-agent
+description: "Surveys one part of one repository for the technologies it uses, the conventions it repeats and the architectural decisions that shape it, and returns them as proposals with evidence. Dispatched by mahou:distill-to-wiki. Makes no edits. The preferred model is sonnet."
+user-invocable: false
+allowed-tools: Read, Grep, Glob, Bash(git:*), Bash(ls:*), Bash(find:*)
 ---
 
 # Codebase surveyor

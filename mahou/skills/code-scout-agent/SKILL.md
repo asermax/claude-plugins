@@ -1,8 +1,8 @@
 ---
-name: code-scout
-description: Searches one repository for one question about its code and returns the answer with file and line references. Keeps the reading out of the caller's context. Makes no edits.
-tools: Read, Grep, Glob, Bash(git:*), Bash(ls:*), Bash(find:*)
-model: sonnet
+name: code-scout-agent
+description: "Searches one repository for one question about its code and returns the answer with file and line references. Keeps the reading out of the caller's context. Makes no edits. The preferred model is sonnet."
+user-invocable: false
+allowed-tools: Read, Grep, Glob, Bash(git:*), Bash(ls:*), Bash(find:*)
 ---
 
 # Code scout

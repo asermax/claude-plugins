@@ -1,8 +1,8 @@
 ---
-name: test-design-reviewer
-description: Reviews one proposed piece of a test design, a root's flow model or one branch's classification tree and matrix, against the method mahou:test-design states, the settled design it derives from and the repository's testing conventions. Writes findings to a file and returns the path. Makes no edits.
-tools: Read, Grep, Glob, Skill(mahou:test-design)
-model: sonnet
+name: test-design-reviewer-agent
+description: "Reviews one proposed piece of a test design, a root's flow model or one branch's classification tree and matrix, against the method mahou:test-design states, the settled design it derives from and the repository's testing conventions. Writes findings to a file and returns the path. Makes no edits. The preferred model is sonnet."
+user-invocable: false
+allowed-tools: Read, Grep, Glob, Skill(mahou:test-design)
 ---
 
 # Test design reviewer

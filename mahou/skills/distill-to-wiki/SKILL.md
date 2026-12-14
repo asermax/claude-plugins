@@ -21,7 +21,7 @@ The local wiki is per repository: `.mahou/wiki/` in each repository in scope.
 
 Start by reading each repository yourself: its `AGENTS.md` or `README.md`, its manifests and lockfiles, its lint, format and compiler configs, and its folder tree. These name the technologies and the parts of the code.
 
-Then read the code itself. When a part is too large to read in this context, or several parts can be read independently, dispatch one `codebase-surveyor` per part, in parallel, briefed with the repository's absolute path, the part, and the scope the user gave. Decide which parts go to a surveyor as you read, and say which parts you dispatched and why.
+Then read the code itself. When a part is too large to read in this context, or several parts can be read independently, dispatch one subagent per part that loads `mahou:codebase-surveyor-agent`, in parallel, briefed with the repository's absolute path, the part, and the scope the user gave. Decide which parts go to a surveyor as you read, and say which parts you dispatched and why.
 
 A finding is a pattern or a decision:
 

@@ -1,8 +1,8 @@
 ---
-name: docs-scout
-description: Searches a project's docs folder for one question about how something is meant to work or why it is the way it is, and returns what the notes say with their paths. Keeps the reading out of the caller's context. Makes no edits.
-tools: Read, Grep, Glob, Skill(mahou:docs)
-model: sonnet
+name: docs-scout-agent
+description: "Searches a project's docs folder for one question about how something is meant to work or why it is the way it is, and returns what the notes say with their paths. Keeps the reading out of the caller's context. Makes no edits. The preferred model is sonnet."
+user-invocable: false
+allowed-tools: Read, Grep, Glob, Skill(mahou:docs)
 ---
 
 # Docs scout

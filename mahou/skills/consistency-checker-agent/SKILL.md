@@ -1,8 +1,8 @@
 ---
-name: consistency-checker
-description: After a change lands, checks one repository for leftovers of what the change replaced and for places where the code and the docs, or two parts of the code, disagree. Writes findings to a file and returns the path. Makes no edits.
-tools: Read, Grep, Glob, Bash(git:*), Skill(mahou:docs)
-model: opus
+name: consistency-checker-agent
+description: "After a change lands, checks one repository for leftovers of what the change replaced and for places where the code and the docs, or two parts of the code, disagree. Writes findings to a file and returns the path. Makes no edits. The preferred model is opus."
+user-invocable: false
+allowed-tools: Read, Grep, Glob, Bash(git:*), Skill(mahou:docs)
 ---
 
 # Consistency checker

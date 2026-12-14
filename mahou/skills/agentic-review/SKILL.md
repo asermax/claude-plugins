@@ -36,14 +36,16 @@ Then settle the conventions list, the sources the conventions reviewers check th
 
 Per repository, dispatch one reviewer per facet and one conventions reviewer per source on the list, all in a single message so they run together. Dispatch the test reviewer only when the diff adds or changes a test file; it edits and runs tests in a worktree of its own, so it never touches the checkout the other reviewers read.
 
-| Facet | Agent | Looks for |
+Each reviewer is a general-purpose subagent that loads its skill and follows it, as `basics` says under Subagents.
+
+| Facet | Skill | Looks for |
 |---|---|---|
-| Reuse | `mahou:reuse-reviewer` | new code re-implementing something the codebase already has |
-| Simplification | `mahou:simplification-reviewer` | redundant or derivable state, copy-paste with variation, deep nesting, dead code left behind |
-| Efficiency | `mahou:efficiency-reviewer` | redundant computation, repeated I/O, independent work run sequentially, closures pinning large scopes |
-| Altitude | `mahou:altitude-reviewer` | special cases layered on shared infrastructure where the mechanism underneath should generalize instead |
-| Tests | `mahou:test-reviewer` | added or changed tests that pass when the behaviour breaks or fail when only the internals change |
-| Conventions | `mahou:conventions-reviewer`, one per source | departures from the one wiki entry or rule file it is given |
+| Reuse | `mahou:reuse-reviewer-agent` | new code re-implementing something the codebase already has |
+| Simplification | `mahou:simplification-reviewer-agent` | redundant or derivable state, copy-paste with variation, deep nesting, dead code left behind |
+| Efficiency | `mahou:efficiency-reviewer-agent` | redundant computation, repeated I/O, independent work run sequentially, closures pinning large scopes |
+| Altitude | `mahou:altitude-reviewer-agent` | special cases layered on shared infrastructure where the mechanism underneath should generalize instead |
+| Tests | `mahou:test-reviewer-agent` | added or changed tests that pass when the behaviour breaks or fail when only the internals change |
+| Conventions | `mahou:conventions-reviewer-agent`, one per source | departures from the one wiki entry or rule file it is given |
 
 Give each reviewer the repository's absolute path, the base, the diff, a findings path of its own and, from the second round on, the ledger (step 4). Give each conventions reviewer its source's path as well. Reviewers write their findings to the file and return the path and a count, because the tool truncates a long report sent as a message body.
 

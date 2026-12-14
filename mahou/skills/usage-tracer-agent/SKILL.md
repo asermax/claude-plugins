@@ -1,8 +1,8 @@
 ---
-name: usage-tracer
-description: Finds every user of one changed code element and reports only the users whose behavior changes. Returns findings; makes no edits.
-tools: Read, Grep, Glob, Bash(git:*)
-model: sonnet
+name: usage-tracer-agent
+description: "Finds every user of one changed code element and reports only the users whose behavior changes. Returns findings; makes no edits. The preferred model is sonnet."
+user-invocable: false
+allowed-tools: Read, Grep, Glob, Bash(git:*)
 ---
 
 # Usage tracer

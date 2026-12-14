@@ -28,7 +28,7 @@ Some parts carry complex logic or solve a problem other code already solves, suc
 
 2. **Name the source.** The design notes when the change has them. Otherwise the change proposed in the conversation, which the user confirms as the source. A change that needs a data model, a new flow or a cross-repository contract and has no design notes has not been designed yet: say that mahou:design has not run, and ask whether to run it first.
 
-3. **Load the context.** Read the source and the research or references the user names. A `mahou:docs-scout` reads the notes so they stay out of this conversation. Then read the repositories around what the change touches: the packages, screens, endpoints, services, schemas and types it names, their callers, and the tests that cover them. This reading is what the proposals are made of.
+3. **Load the context.** Read the source and the research or references the user names. A subagent that loads `mahou:docs-scout-agent` reads the notes so they stay out of this conversation. Then read the repositories around what the change touches: the packages, screens, endpoints, services, schemas and types it names, their callers, and the tests that cover them. This reading is what the proposals are made of.
 
 4. **State the open points.** Whether the source is current and what is in and out of scope. Wait for the answers.
 
@@ -58,7 +58,7 @@ A branch is worked in parts, in order. Each part is one short message: the propo
 
 **Write each part as the code it becomes.** Write what the part introduces, its names, files, types and the rest, the way the code would have to be written under the conventions that govern that part's code. Follow those conventions' naming rules, their rules for where each thing lives, and the patterns they prescribe.
 
-Before showing a part, dispatch one `mahou:program-design-reviewer` with the part, the repository's path and the sources of conventions you read for the part's root, always including the wiki entry `design/red-flags`. Apply each finding that holds, and say in the part's message what the review changed and which findings you left out, with why. When you show several parts at once, dispatch one reviewer per part, all in a single message so they run together.
+Before showing a part, dispatch one subagent that loads `mahou:program-design-reviewer-agent` with the part, the repository's path and the sources of conventions you read for the part's root, always including the wiki entry `design/red-flags`. Apply each finding that holds, and say in the part's message what the review changed and which findings you left out, with why. When you show several parts at once, dispatch one reviewer per part, all in a single message so they run together.
 
 A package branch, in order:
 

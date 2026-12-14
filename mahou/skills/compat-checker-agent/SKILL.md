@@ -1,8 +1,8 @@
 ---
-name: compat-checker
-description: Checks one service boundary for version pairs that cannot run together. Given a caller and a callee, tests the new side against the deployed other side in both directions and reports only the pairs that break. Returns findings; makes no edits.
-tools: Read, Grep, Glob, Bash(git:*)
-model: sonnet
+name: compat-checker-agent
+description: "Checks one service boundary for version pairs that cannot run together. Given a caller and a callee, tests the new side against the deployed other side in both directions and reports only the pairs that break. Returns findings; makes no edits. The preferred model is sonnet."
+user-invocable: false
+allowed-tools: Read, Grep, Glob, Bash(git:*)
 ---
 
 # Compat checker

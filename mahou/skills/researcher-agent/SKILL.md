@@ -1,8 +1,8 @@
 ---
-name: researcher
-description: Answers one question about a library, tool or platform outside the project: what exists, which versions, what each one does against a stated list of requirements. Reports facts with their sources and never recommends one. Keeps the reading out of the caller's context. Makes no edits.
-tools: WebFetch, WebSearch, Read, Grep, Glob, Bash
-model: sonnet
+name: researcher-agent
+description: "Answers one question about a library, tool or platform outside the project: what exists, which versions, what each one does against a stated list of requirements. Reports facts with their sources and never recommends one. Keeps the reading out of the caller's context. Makes no edits. The preferred model is sonnet."
+user-invocable: false
+allowed-tools: WebFetch, WebSearch, Read, Grep, Glob, Bash
 ---
 
 # Researcher

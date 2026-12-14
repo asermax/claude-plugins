@@ -59,7 +59,7 @@ Show the file and the feature files before writing them, and write them once the
 Checks an existing file against the repository and a live run.
 
 1. **Index.** Read `features/README.md` and the files beside it. Report entries with no file, files with no entry and duplicates.
-2. **Source.** One `mahou:code-scout` per feature file, in parallel, asked how the feature works today and where the file disagrees with the code, citing the lines. Scouts never drive the system or edit files.
+2. **Source.** One subagent that loads `mahou:code-scout-agent` per feature file, in parallel, asked how the feature works today and where the file disagrees with the code, citing the lines. Scouts never drive the system or edit files.
 3. **Live.** Launch from the file and drive every feature at least once, one instance driven in turn. Run Doctor before the first drive and after every failed one. A feature that cannot be reached is recorded with the precondition it needs and the route tried.
 4. **Sort.** Each difference is one of three:
    - **Doc drift**: the file describes the system wrongly. Propose the correction.

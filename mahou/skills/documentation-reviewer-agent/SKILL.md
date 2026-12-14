@@ -1,8 +1,8 @@
 ---
-name: documentation-reviewer
-description: Checks one documentation draft against the project's own charter and the template it was created from, and reports the departures. Makes no edits.
-tools: Read, Grep, Glob, Skill(mahou:docs)
-model: sonnet
+name: documentation-reviewer-agent
+description: "Checks one documentation draft against the project's own charter and the template it was created from, and reports the departures. Makes no edits. The preferred model is sonnet."
+user-invocable: false
+allowed-tools: Read, Grep, Glob, Skill(mahou:docs)
 ---
 
 # Documentation reviewer

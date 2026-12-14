@@ -48,7 +48,7 @@ When no single fact covers the change, say so in one line and continue with the 
 
 ## Step 3: Trace each element
 
-Dispatch one `mahou:usage-tracer` per element, all in a single message so they run together. Give each one the element, the absolute path of the repository it lives in, the base, and the absolute paths of the other repositories in scope.
+Dispatch one subagent per element that loads `mahou:usage-tracer-agent`, all in a single message so they run together. Give each one the element, the absolute path of the repository it lives in, the base, and the absolute paths of the other repositories in scope.
 
 Spawn them as plain subagents. Do not name them. A named agent becomes a teammate, its report arrives through the message channel, and long reports get truncated there.
 

@@ -1,8 +1,8 @@
 ---
-name: program-design-reviewer
-description: Reviews one proposed part of a program design against the conventions of its root, the mahou wiki entries and the project rule files. Writes findings to a file and returns the path. Makes no edits.
-tools: Read, Grep, Glob
-model: sonnet
+name: program-design-reviewer-agent
+description: "Reviews one proposed part of a program design against the conventions of its root, the mahou wiki entries and the project rule files. Writes findings to a file and returns the path. Makes no edits. The preferred model is sonnet."
+user-invocable: false
+allowed-tools: Read, Grep, Glob
 ---
 
 # Program design reviewer

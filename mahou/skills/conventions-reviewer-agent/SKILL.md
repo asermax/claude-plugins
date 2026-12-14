@@ -1,8 +1,8 @@
 ---
-name: conventions-reviewer
-description: Reviews one change against one source of conventions, a mahou wiki entry or a project rule file. Writes findings to a file and returns the path. Makes no edits.
-tools: Read, Grep, Glob, Bash(git:*)
-model: sonnet
+name: conventions-reviewer-agent
+description: "Reviews one change against one source of conventions, a mahou wiki entry or a project rule file. Writes findings to a file and returns the path. Makes no edits. The preferred model is sonnet."
+user-invocable: false
+allowed-tools: Read, Grep, Glob, Bash(git:*)
 ---
 
 # Conventions reviewer

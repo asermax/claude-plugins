@@ -1,8 +1,8 @@
 ---
-name: test-reviewer
-description: Reviews the tests one change adds or changes, for tests that pass when the behaviour breaks or fail when only the internals change, by making both edits in its own git worktree and running each test alone. Writes findings to a file and returns the path. Never edits the repository's checkout.
-tools: Read, Grep, Glob, Edit, Bash
-model: sonnet
+name: test-reviewer-agent
+description: "Reviews the tests one change adds or changes, for tests that pass when the behaviour breaks or fail when only the internals change, by making both edits in its own git worktree and running each test alone. Writes findings to a file and returns the path. Never edits the repository's checkout. The preferred model is sonnet."
+user-invocable: false
+allowed-tools: Read, Grep, Glob, Edit, Bash
 ---
 
 # Test reviewer

@@ -10,10 +10,10 @@ Answers a question about the project's code, its docs or the outside world by ro
 
 ## Routes
 
-- `mahou:code-scout` for where something is implemented, which parts are involved, or how the code behaves. One per repository the question touches, with the repository's absolute path and the question.
-- `mahou:docs-scout` for how something is meant to work, why a decision was made, or what a note commits someone to. Give it the project's docs folder, resolved as mahou:docs says, and the question.
+- A subagent that loads `mahou:code-scout-agent` for where something is implemented, which parts are involved, or how the code behaves. One per repository the question touches, with the repository's absolute path and the question.
+- A subagent that loads `mahou:docs-scout-agent` for how something is meant to work, why a decision was made, or what a note commits someone to. Give it the project's docs folder, resolved as mahou:docs says, and the question.
 - Both together, in parallel, when the question has a code side and a documentation side, whichever way the question is phrased. Discrepancies between their reports are findings in themselves. State both sides rather than resolving silently.
-- Neither, when the question is about a library, a tool or anything else outside the project's own code and docs. The scouts read nothing there. Send an external fact to a `mahou:researcher`, or settle it by a direct trial: install the thing somewhere disposable, run it against the real input, read what it returns. A trial's result is a verified fact; a subagent's summary of documentation is not, and the answer says which of the two it used.
+- Neither, when the question is about a library, a tool or anything else outside the project's own code and docs. The scouts read nothing there. Send an external fact to a subagent that loads `mahou:researcher-agent`, or settle it by a direct trial: install the thing somewhere disposable, run it against the real input, read what it returns. A trial's result is a verified fact; a subagent's summary of documentation is not, and the answer says which of the two it used.
 
 Dispatch the routes in a single message so they run together. Read a file directly only when the user points at it, or when an earlier answer in the same session already located it. A `grep` you run yourself over the project's tree is not a substitute for a scout. It puts the whole search into this conversation and misses the other places the question touches.
 

@@ -60,7 +60,7 @@ Pick the manual checks from the test rows: a picked row's kind becomes `test + m
 
 ## Reviewing before showing
 
-Before showing a root's flow model, and before showing a branch's matrix, dispatch one `mahou:test-design-reviewer` with the piece, the repository's path, the sources the piece derives from (the design, the decision log, the program design record, the prototype, the model-check findings and, for a branch, its root's flow model) and the testing conventions you read. Apply each finding that holds, and say in the message that shows the piece what the review changed and which findings you left out, with why. When you show several pieces at once, dispatch one reviewer per piece, all in a single message so they run together.
+Before showing a root's flow model, and before showing a branch's matrix, dispatch one subagent that loads `mahou:test-design-reviewer-agent` with the piece, the repository's path, the sources the piece derives from (the design, the decision log, the program design record, the prototype, the model-check findings and, for a branch, its root's flow model) and the testing conventions you read. Apply each finding that holds, and say in the message that shows the piece what the review changed and which findings you left out, with why. When you show several pieces at once, dispatch one reviewer per piece, all in a single message so they run together.
 
 ## Facts
 

@@ -11,7 +11,7 @@ Routes a goal to the skill that handles it. Performs no work of its own.
 ## Procedure
 
 1. Restate the user's goal in one line, in your own words. If the restatement is wrong, the user corrects it now rather than after a skill has run.
-2. Look at every skill whose name starts with `mahou:` and match the goal against their descriptions. Skip the ones that are loaded by other skills rather than run (`basics`, `docs`, `design-tree`, `changeset`, `prototype`, `report`) and the ones marked typed-only; neither is a goal to route toward.
+2. Look at every skill whose name starts with `mahou:` and match the goal against their descriptions. Skip the ones that are loaded by other skills rather than run (`basics`, `docs`, `design-tree`, `changeset`, `prototype`, `report`, and every skill named with the `-agent` postfix) and the ones marked typed-only; neither is a goal to route toward.
    - Exactly one fits. Say which one and why in one line, then run it with the original request as context.
    - Several could fit. List them with one line each and ask the user to choose. Never pick for them.
    - None fits. Say so plainly. If the gap is worth filling, mention mahou:learn.

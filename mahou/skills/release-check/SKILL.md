@@ -37,9 +37,9 @@ Mark the boundaries whose caller keeps running an old build after a release, suc
 
 ## Step 3: Check every boundary in parallel
 
-Dispatch one `compat-checker` per boundary, and mahou:code-blast-radius on the whole change, all in a single message. Spawn the checkers as plain subagents.
+Dispatch one subagent per boundary that loads `mahou:compat-checker-agent`, and mahou:code-blast-radius on the whole change, all in a single message. Spawn the checkers as plain subagents.
 
-For a package, dispatch one `usage-tracer` per modified export in the same message, across the consumers from Step 2.
+For a package, dispatch one subagent per modified export that loads `mahou:usage-tracer-agent` in the same message, across the consumers from Step 2.
 
 Give each checker the caller and callee repositories with absolute paths, which of the two is in the change, the base and branch tip of each changed side, the deployed version of each side, and whether the caller keeps running an old build. Each checker tests both directions and the migrations of the changed side, and reports only the pairs that break, with the lines that prove each one.
 

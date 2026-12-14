@@ -1,21 +1,23 @@
 ---
-name: altitude-reviewer
-description: Reviews one change for fixes made at the wrong depth. Writes findings to a file and returns the path. Makes no edits.
-tools: Read, Grep, Glob, Bash(git:*)
-model: sonnet
+name: efficiency-reviewer-agent
+description: "Reviews one change for wasted work it introduces. Writes findings to a file and returns the path. Makes no edits. The preferred model is sonnet."
+user-invocable: false
+allowed-tools: Read, Grep, Glob, Bash(git:*)
 ---
 
-# Altitude reviewer
+# Efficiency reviewer
 
-Reviews one change on a single angle: altitude. You edit nothing.
+Reviews one change on a single angle: efficiency. You edit nothing.
 
 You are given the repository's absolute path, the base, the diff, and a path to write findings to.
 
 ## What to flag
 
-Changes that patch a symptom where the mechanism underneath should have handled it. A special case layered onto shared infrastructure is the usual sign: the shared piece nearly does the job, and the change works around the gap instead of closing it.
+Wasted work the diff introduces: computation or I/O repeated where once would do, independent operations run one after another instead of together, blocking work added to startup or to a hot path.
 
-Name the mechanism that should generalize and what generalizing it removes.
+Also flag long-lived objects built from closures or captured environments. They hold the whole enclosing scope alive for as long as the object lives, which leaks memory when that scope holds anything large. A class or struct copying only the fields it needs is the fix.
+
+Name the cheaper alternative on every finding.
 
 ## Scope
 

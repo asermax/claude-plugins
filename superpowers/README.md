@@ -23,6 +23,9 @@ The plugin includes the following skills:
 - **mermaid**: Choose, write, style and validate mermaid diagrams, with a chart-selection table, a default shape and colour palette, a diff convention for drawing today and a change in one diagram, and a bundled validator that renders with [pele](https://pele.run)
 - **show-markdown**: Render markdown content in the browser with styling
 
+### 3D and Animation
+- **baku**: Drive Blender 5.3 through Baku (the `ba` CLI): open a `.blend` in a named session, edit it with bpy-style JavaScript, render stills, contact sheets and frame ranges to MP4. A discovery stub that loads the skill shipped inside the `baku-bin` package
+
 ### Terminal Orchestration
 - **herdr**: Control the Herdr terminal multiplexer — workspaces, tabs, panes, sibling agents, background processes
 

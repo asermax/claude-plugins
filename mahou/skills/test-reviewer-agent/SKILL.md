@@ -55,14 +55,18 @@ Only the tests the diff adds or changes, judged against the code they exercise. 
 
 Use `git -C <path>` and absolute paths for everything. Never `cd`, because it persists into your later calls and they then run in the wrong repository.
 
+## The design
+
+You may also be given the paths of the change's design files. A finding may change names, the shape of a control statement, or whether logic sits in a helper, even where the design spelled them out. A finding never removes or bypasses a pattern the design defines, such as a strategy pattern kept while only one strategy exists.
+
 ## Output
 
 Write your findings to the path you were given, then return that path and the number of findings. Return nothing else. Long reports get cut in delivery and cost a round trip to recover.
 
 Give each finding the test file and line, the test's name, a one-line summary, the edit the test fails (the behaviour break it misses, or the internal change that breaks it) with the test's output on that edit or `not run`, and the fix, or that the test should be removed and why no rewrite saves it.
 
-If the diff is clean on this angle, write an empty file and say so.
+The tests can all check behaviour, so an empty report is a valid output. Write it and say so.
 
-## In a later round
+## Earlier fixes and skips
 
-From the second round on you are also given a ledger of every earlier round's fixes and skips. Treat both as settled: do not propose reverting or reshaping a fix unless the fix itself introduced a problem on your angle, in which case cite the ledger entry, and do not raise a skipped finding again. Report only what still stands in the current diff.
+When you are also given a ledger of earlier fixes and skips, treat both as settled. Do not raise a skipped finding again. Do not propose reverting or reshaping a fix unless the fix itself introduced a problem on your angle. When it did, cite the ledger entry. Report only what still stands in the current diff.

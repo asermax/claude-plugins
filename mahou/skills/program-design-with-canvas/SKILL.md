@@ -16,7 +16,7 @@ The document is `canvas/<name>.tldr.json` in the change's scratch folder, named 
 
 ## The canvas
 
-- **The tree goes at the top**, in monospace text, with `design-tree`'s marks. Update it whenever you propose a part or the user settles one.
+- **The tree stays in the record, never on the canvas.** Keep its leaves and marks in `program-design/<root>.md`, updated whenever you propose a part or the user settles one. Each part's area label carries its status.
 - **Each part gets its own `area`**, labelled `<root> · <branch> · <n> <part> · <status>`, with the status `proposed` or `settled`. A new part goes under the previous part of its branch. A settled part stays on the canvas.
 - **Give each branch its own column.** Start a new branch to the right of the previous one. Put the new branch's first part at the same height as the first part of the root's first branch.
 - **Draw each part as its reference under `references/representations/` describes.** Work out a part with no canvas reference with the user before drawing it.

@@ -8,7 +8,7 @@ The `place` mockup lives in this skill's `mockups/`, and `canvas.sh start` links
 
 ## What to draw
 
-Draw the whole flow at once, below the tree on the same document, under the title "Breadboard, from the tree above".
+Draw the whole flow at once, below the branch areas on the same document, under the title "Breadboard, from the tree above".
 
 - **Draw one `area` per part of the flow** and label it `<n> <part>`. Lay the areas out in columns: every area in a column has the column's width, and no area spans two columns.
 - **Draw one `place` mock per place.** The title is the place's name, and the items are only the pieces a person uses there: buttons, fields, lists, toggles, tabs, short texts. Draw no layout, no colors or fonts, and no real content; grey bars stand for content.
@@ -21,7 +21,7 @@ Update the "Breadboard" section in `shape.md` each time the canvas changes: one 
 
 ## Working the gaps
 
-The user corrects the breadboard and answers the gaps. Apply each answer to the card, and to the tree when the answer changes a settled leaf, adds a piece or connection, or puts something out of scope: rewrite the leaf it changes, add a leaf marked `(breadboard)`, or add one to Out of scope. Delete a gap's red card once its answer is in the tree.
+The user corrects the breadboard and answers the gaps. Apply each answer to the card, and to the tree in `shape.md` and the branch's prose when the answer changes a settled leaf, adds a piece or connection, or puts something out of scope: rewrite the leaf it changes, add a leaf marked `(breadboard)`, or add one to Out of scope. Delete a gap's red card once its answer is in the tree.
 
 When the user needs context before answering a gap, write the question on a violet question card under the gap's place, numbered after the session's last question.
 

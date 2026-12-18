@@ -39,7 +39,6 @@ type TableOptions = Partial<Place> & Into & Below & { columns: string[]; rows: s
 type BranchOptions = Partial<Place> & Into & {
   title: string
   status: string
-  leaves: string
   prose: string
   note?: string | null
 }
@@ -95,7 +94,6 @@ const LABEL_SPACE = 60
 const FLOW_GAP = 30
 const MOCK_WIDTH = 520
 const BELOW_GAP = 30
-const BRANCH_LEAVES_WIDTH = 760
 const BRANCH_PROSE_WIDTH = 1160
 const BRANCH_TOP = 70
 // tldraw's monospace text at size s: the width of one character and the padding around a line, in canvas units
@@ -1023,30 +1021,24 @@ export const drawOf = (editor: Editor) => {
     return text(name, { ...place, w: w ?? Math.ceil(longest * MONO_CHAR_WIDTH + MONO_PADDING), text: value, mono: true }, pause)
   }
 
-  // A tree branch as the with-canvas skills lay it out: the area labelled with its title and status, the leaves in
-  // monospace on the left, the prose on the right, and the Agent note under whatever sits under the prose. Called again,
-  // it rewrites each part in place, so the questions and the note under the prose move with its height
-  const branch = async (name: string, { x, y, w, title, status, leaves, prose, note: noteText, into }: BranchOptions, pause?: number) => {
+  // A tree branch as the with-canvas skills lay it out: the area labelled with its title and status, the prose, and the
+  // Agent note under whatever sits under the prose. The tree's leaves stay in the skill's record file, never on the canvas.
+  // Called again, it rewrites each part in place, so the questions and the note under the prose move with its height
+  const branch = async (name: string, { x, y, w, title, status, prose, note: noteText, into }: BranchOptions, pause?: number) => {
     const label = `${title} · ${status}`
-    const leavesName = `${name}-leaves`
     const proseName = `${name}-prose`
     const noteName = `${name}-agent`
 
     if (!exists(name)) {
-      const width = w ?? AREA_PADDING + BRANCH_LEAVES_WIDTH + AREA_PADDING + BRANCH_PROSE_WIDTH + AREA_PADDING
+      const width = w ?? AREA_PADDING + BRANCH_PROSE_WIDTH + AREA_PADDING
 
       await area(name, { x: x!, y: y!, w: width, h: 200, label, into }, pause)
 
       const outer = bounds(name)
 
-      await text(leavesName, { x: outer.x + AREA_PADDING, y: outer.y + BRANCH_TOP, w: BRANCH_LEAVES_WIDTH, text: leaves, mono: true, into: name }, pause)
-      await text(proseName, { x: outer.x + 2 * AREA_PADDING + BRANCH_LEAVES_WIDTH, y: outer.y + BRANCH_TOP, w: BRANCH_PROSE_WIDTH, text: prose, into: name }, pause)
+      await text(proseName, { x: outer.x + AREA_PADDING, y: outer.y + BRANCH_TOP, w: BRANCH_PROSE_WIDTH, text: prose, into: name }, pause)
     } else {
       await area(name, { label }, pause)
-
-      if (plain(leavesName) !== leaves) {
-        await text(leavesName, { text: leaves }, pause)
-      }
 
       if (plain(proseName) !== prose) {
         await text(proseName, { text: prose }, pause)

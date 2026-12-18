@@ -22,15 +22,16 @@ Read the reference for the variant the loading skill asks for, and follow it in 
 
 ## The file
 
-One HTML file per prototype, written to the change's scratch folder at `prototypes/<name>.html`, per the convention in mahou:basics. It keeps the same path on every round.
+One HTML file per prototype, written to the change's scratch folder at `prototypes/<name>.html`, per the convention in mahou:basics. It keeps the same path on every round. A screen element that stands alone is one file. A flow of screens that lead to one another, such as an admin's list, create and item pages, is one file for the whole flow, named after the flow: its links, buttons and dialogs move between the screens inside the file, instead of one file per screen. When the flow's addresses carry what a screen shows (a page number, a search, a filter), draw a fake browser address bar at the top of the file showing the current URL, changing as the person moves, so the person reviews the addresses with the screens.
 
 Write the file by hand, with its CSS and script inline and no external dependencies, no build step and no framework, for the visual-direction prototypes and for a screen element with no frontend project installed locally.
 
 For a screen element, build the file from the project's real components when the change targets a frontend project that is installed locally. Read `.mahou/prototype.md` when present: it carries the project's prototype rig. When it is absent, build the rig from the project's stack:
 
 - Read how the project builds and styles its screens: its bundler configuration, its CSS pipeline, its component library, and the style imports and providers its own entry sets up.
-- Keep the rig's sources in `prototypes-src/` in the change's scratch folder: one entry per screen at `prototypes-src/<name>.tsx`, and `prototypes-src/shared.tsx` for the chrome and the fixed example data that screens share.
-- Build each entry against the project's installed `node_modules` into `prototypes/<name>.html`, as one self-contained file.
+- Keep the rig's sources in `prototypes-src/` in the change's scratch folder: one entry per screen or per flow at `prototypes-src/<name>.tsx`, and `prototypes-src/shared.tsx` for the chrome and the fixed example data that screens share.
+- Use the component library's components for every control, such as its select, switch, checkbox, table, breadcrumbs and dialog with its close button; never a raw HTML `<select>`, a raw checkbox or a modal built from `div`s. The raw elements drop the library's look and behaviour, including what they hide, such as where a dialog's close button sits.
+- Build each entry against the project's installed `node_modules` into `prototypes/<name>.html`, as one self-contained file. When the CSS pipeline extracts styles only from the files it scans, such as an atomic CSS extractor, add the component library's compiled output to those files besides the prototype's sources. The library's compiled components carry their own styles, such as a dialog's close-button position, and the extractor leaves out every style it does not scan.
 - Mount the entry synchronously, so the DOM and the control strip's buttons exist when an iframe's `load` event fires. Both Plannotator and mahou:canvas's `html` mock read them then.
 
 Once the first build works, write the rig to `.mahou/prototype.md`: the build command, the style imports, the providers and the theme wrapper the entry needs, and the UI packages to import. Tell the user what you wrote.

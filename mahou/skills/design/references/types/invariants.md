@@ -24,7 +24,7 @@ It does not cover how one value is derived or one decision is made; that is a ru
 - For a rule the user adds here, its edges: what happens when a change would break it (refused, corrected, allowed and flagged), when it is checked (at the moment of the change, or over the whole history the change touches), and how bulk or background writes are checked against it.
 - What each answer changes in the earlier branches. Carry it there in the same round, as mahou:design-tree says.
 
-Then propose a spike with mahou:spike's model-check strategy over every operation, with each rule as an invariant. Run it once the user agrees. For each broken rule, ask a question in this branch, with the spike's shortest path to it as the concrete case, and the branch settles when those questions close.
+Then propose a spike with mahou:spike's model-check strategy over every operation, with each rule as an invariant. When the shape left a model of its breadboard, the spike starts from that model and extends it with the design's operations. Run it once the user agrees. For each broken rule, ask a question in this branch, with the spike's shortest path to it as the concrete case, and the branch settles when those questions close.
 
 ## Representation
 

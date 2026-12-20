@@ -26,3 +26,19 @@ The user corrects the breadboard and answers the gaps. Apply each answer to the 
 When the user needs context before answering a gap, write the question on a violet question card under the gap's place, numbered after the session's last question.
 
 When no red card is left, ask the user to approve the breadboard.
+
+## Model check
+
+Once the user approves the breadboard, look in the breadboard's flow for the signals that `mahou:spike`'s model-check strategy lists under "When to propose a model check".
+
+When the flow shows one or more signals, propose a spike with `mahou:spike`'s model-check strategy in an Agent note under the breadboard, naming the signals found. Run it only once the user agrees, through a subagent, in `spikes/shape-model-check/` in the change's scratch folder. When the flow shows none, propose nothing.
+
+Give the subagent the tree and the breadboard in `shape.md` as the definition to model:
+
+- **The model.** The model holds the people, two unless a rule needs more; the place each person is in, taken from the breadboard's places and card states; and the state of the shared thing. The actions are the breadboard's arrows plus the system events the tree names. Some requests rely on the backend to decide which one wins, such as two people starting at once. Model each of these requests as two steps, a check and a write.
+- **The rules.** Every settled leaf the model can express is an invariant, plus one more: every person is in a place the breadboard defines for the current state. A place shown in a state that no leaf allows is a finding. A deadlock outside a correct end state is an undefined situation.
+- **The findings.** The subagent writes one entry per broken rule or undefined situation, with the leaf or place the entry touches and the shortest path as numbered steps. Mark which are undefined situations and which are rules that break, and decide nothing.
+
+Draw the result in its own `area`, "Model check of the breadboard", next to the breadboard: the model's state chart as a `mermaid` shape, and under it one question card per finding, with its path as the concrete case. Apply each answer to the breadboard and the tree: change the breadboard's cards, and rewrite or add the leaves the answer touches in any branch, as for a gap. Delete a finding's card once its answer is in the tree. Record each round in `shape.md` under "Model check of the breadboard": its findings and how each one settled.
+
+When the answers change the tree's states or rules, propose another round, limited to the states and rules the answers changed and with a time limit stated in the proposal, and work its findings the same way. The model check ends when no finding is open.

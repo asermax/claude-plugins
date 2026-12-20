@@ -47,8 +47,8 @@ Everything you would say in the chat goes on the canvas: how you read an answer,
 
 ## Breadboard
 
-When every branch is settled, check whether the tree defines screens, dialogs, commands or messages that a person moves through. When it does, load `references/breadboard.md` and draw the breadboard before ending. When it defines none, say so in an Agent note and ask whether to skip the breadboard.
+When every branch is settled, check whether the tree defines screens, dialogs, commands or messages that a person moves through. When it does, load `references/breadboard.md` and draw the breadboard before ending; once the user approves the breadboard, follow the Model check section of `references/breadboard.md`. When it defines none, say so in an Agent note and ask whether to skip the breadboard.
 
 ## Ending
 
-When every branch is settled and the user has approved or skipped the breadboard, put an Agent note under the root title stating that the tree is complete, and stop. Ask nothing, as `design-tree`'s Ending says.
+When every branch is settled, the user has approved or skipped the breadboard, and the model check, when one ran, has no open finding, put an Agent note under the root title stating that the tree is complete, and stop. Ask nothing, as `design-tree`'s Ending says.

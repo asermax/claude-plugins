@@ -4,6 +4,16 @@ The strategy for questions about a thing that moves between states, where readin
 
 Each round writes or changes a TLA+ model of the states, runs the TLC model checker over every reachable state, and brings back the shortest path to each state that breaks a rule. The user reads the paths and decides, for each one, whether the system is wrong or the rule is.
 
+## When to propose a model check
+
+Propose a model check only for a flow that shows at least one of these signals:
+
+- **A shared thing.** Several people or processes see or act on the same thing, such as a record, a session or a room.
+- **Changes from outside.** What one person or process sees or can do depends on something it did not do: another person's or process's action, a timeout, a notice or a background job.
+- **Explicit states.** The thing being modeled has states of its own, and the states change what the thing allows or what a person sees. The states every flow has, such as loading while data is fetched or an error after a failed request, do not count.
+- **Races.** Two actions can act on the same thing at once, or in either order.
+- **Messages that belong to the thing.** Notices, retried uploads and other messages of the thing being modeled can arrive late, twice or not at all. Ordinary requests and their network failures do not count.
+
 ## Running TLC
 
 The strategy needs TLC. Look for it on the machine before the first round. TLC comes either as a `tlc` command on the `PATH` or as a `tla2tools.jar` run with `java -cp <path>/tla2tools.jar tlc2.TLC`. A package or an editor extension usually puts the jar outside the `PATH`. Also look in the places installs usually go: the packages the system's package manager lists as installed, the shared Java folders such as `/usr/share/java` and `/usr/local/share/java`, `/opt`, the user's local data folder such as `~/.local/share`, and the folders of editor extensions that bundle TLA+, such as the TLA+ extension for VS Code. Check each place with its own command, so a place that does not exist does not stop the others. When none of them has TLC, offer the user to install it, and install it only once they agree.

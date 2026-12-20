@@ -4,12 +4,12 @@ Use Antygravity CLI to search Google and get current information, latest documen
 
 ## No Special Requirements
 
-Web search works out of the box - **no `--yolo` flag needed**.
+Web search works out of the box - **no `--dangerously-skip-permissions` flag needed**.
 
 ## Command Syntax
 
 ```bash
-agy "Search for <your query> and <what to do with results>"
+agy -p "Search for <your query> and <what to do with results>"
 ```
 
 ## Common Use Cases
@@ -17,31 +17,31 @@ agy "Search for <your query> and <what to do with results>"
 ### Find Latest Information
 
 ```bash
-agy "Search for TypeScript 5.7 features and summarize the key changes"
+agy -p "Search for TypeScript 5.7 features and summarize the key changes"
 ```
 
 ### Find Documentation
 
 ```bash
-agy "Search for React Query v5 migration guide and extract the breaking changes"
+agy -p "Search for React Query v5 migration guide and extract the breaking changes"
 ```
 
 ### Compare Technologies
 
 ```bash
-agy "Search for Bun vs Node.js performance comparisons and summarize the findings"
+agy -p "Search for Bun vs Node.js performance comparisons and summarize the findings"
 ```
 
 ### Find Best Practices
 
 ```bash
-agy "Search for Next.js 15 app router best practices and list the top recommendations"
+agy -p "Search for Next.js 15 app router best practices and list the top recommendations"
 ```
 
 ### Research Questions
 
 ```bash
-agy "Search for how to implement rate limiting in FastAPI and explain the recommended approach"
+agy -p "Search for how to implement rate limiting in FastAPI and explain the recommended approach"
 ```
 
 ## Output Formatting
@@ -49,15 +49,7 @@ agy "Search for how to implement rate limiting in FastAPI and explain the recomm
 For clean, parseable output:
 
 ```bash
-agy "Search for Rust async programming tutorials" --output-format text
-```
-
-## Faster Execution
-
-Disable MCP servers for faster startup:
-
-```bash
-agy --allowed-mcp-server-names "" "Search for latest Python 3.13 features"
+agy -p "Search for Rust async programming tutorials" --output-format text
 ```
 
 ## How It Works
@@ -72,10 +64,10 @@ Be specific about what you want:
 
 ```bash
 # Good - specific request
-agy "Search for Vue 3 Composition API lifecycle hooks and create a reference table"
+agy -p "Search for Vue 3 Composition API lifecycle hooks and create a reference table"
 
 # Less effective - too vague
-agy "Search for Vue 3"
+agy -p "Search for Vue 3"
 ```
 
 ### Date-Sensitive Searches
@@ -83,25 +75,25 @@ agy "Search for Vue 3"
 Include timeframes for recent information:
 
 ```bash
-agy "Search for JavaScript build tools 2025 trends and summarize"
+agy -p "Search for JavaScript build tools 2025 trends and summarize"
 ```
 
 ### Comparative Searches
 
 ```bash
-agy "Search for Tailwind CSS vs Bootstrap 2025 and create a pros/cons comparison"
+agy -p "Search for Tailwind CSS vs Bootstrap 2025 and create a pros/cons comparison"
 ```
 
 ### Tutorial/Guide Finding
 
 ```bash
-agy "Search for deploying Django to Railway tutorial and extract the key steps"
+agy -p "Search for deploying Django to Railway tutorial and extract the key steps"
 ```
 
 ### Problem-Solving
 
 ```bash
-agy "Search for how to fix CORS errors in Express.js and explain the solutions"
+agy -p "Search for how to fix CORS errors in Express.js and explain the solutions"
 ```
 
 ## Example Full Workflows
@@ -110,39 +102,39 @@ agy "Search for how to fix CORS errors in Express.js and explain the solutions"
 
 ```bash
 # 1. Get overview
-agy "Search for Redis caching strategies and list the main approaches"
+agy -p "Search for Redis caching strategies and list the main approaches"
 
 # 2. Deep dive
-agy "Search for Redis cache invalidation patterns and explain each with examples"
+agy -p "Search for Redis cache invalidation patterns and explain each with examples"
 
 # 3. Compare
-agy "Search for Redis vs Memcached for session storage and recommend which to use"
+agy -p "Search for Redis vs Memcached for session storage and recommend which to use"
 ```
 
 ### Stay Updated Workflow
 
 ```bash
 # Check latest releases
-agy "Search for what's new in PostgreSQL 16 and list the major features"
+agy -p "Search for what's new in PostgreSQL 16 and list the major features"
 
 # Find migration guides
-agy "Search for PostgreSQL 15 to 16 migration guide and extract important notes"
+agy -p "Search for PostgreSQL 15 to 16 migration guide and extract important notes"
 
 # Find community discussions
-agy "Search for PostgreSQL 16 performance improvements real-world results"
+agy -p "Search for PostgreSQL 16 performance improvements real-world results"
 ```
 
 ### Learning Workflow
 
 ```bash
 # Find tutorials
-agy "Search for Docker multi-stage builds tutorial and explain the concept"
+agy -p "Search for Docker multi-stage builds tutorial and explain the concept"
 
 # Find examples
-agy "Search for Docker multi-stage build Python example and show the pattern"
+agy -p "Search for Docker multi-stage build Python example and show the pattern"
 
 # Find best practices
-agy "Search for Docker multi-stage build optimization tips"
+agy -p "Search for Docker multi-stage build optimization tips"
 ```
 
 ## Advanced Techniques
@@ -150,21 +142,20 @@ agy "Search for Docker multi-stage build optimization tips"
 ### Structured Output
 
 ```bash
-agy "Search for Python web frameworks 2025 and create a table with: name, use case, popularity, learning curve"
+agy -p "Search for Python web frameworks 2025 and create a table with: name, use case, popularity, learning curve"
 ```
 
 ### Source-Specific Searches
 
 ```bash
-agy "Search site:github.com for awesome-python lists and find the most starred repository"
+agy -p "Search site:github.com for awesome-python lists and find the most starred repository"
 ```
 
 ### Multiple Queries
 
 ```bash
-agy "Search for: 1) Svelte vs React performance 2025, 2) Svelte learning curve discussions, 3) Svelte production readiness - then synthesize findings and recommend for a new project"
+agy -p "Search for: 1) Svelte vs React performance 2025, 2) Svelte learning curve discussions, 3) Svelte production readiness - then synthesize findings and recommend for a new project"
 ```
-
 
 ## Best Practices
 
@@ -200,8 +191,8 @@ agy "Search for: 1) Svelte vs React performance 2025, 2) Svelte learning curve d
 
 ```bash
 # Search + YouTube
-agy --yolo "Search for best TypeScript conference talks 2024, find YouTube links, and summarize the top 3"
+agy --dangerously-skip-permissions -p "Search for best TypeScript conference talks 2024, find YouTube links, and summarize the top 3"
 
 # Search + Web Fetch
-agy --yolo "Search for Next.js 15 announcement, get the URL, fetch it, and extract the release date and key features"
+agy --dangerously-skip-permissions -p "Search for Next.js 15 announcement, get the URL, fetch it, and extract the release date and key features"
 ```

@@ -20,13 +20,13 @@ mkdir -p /tmp/agy-work
 cp /path/to/your/image.png /tmp/agy-work/
 
 # Navigate and analyze
-cd /tmp/agy-work && agy "Describe image.png"
+cd /tmp/agy-work && agy -p "Describe image.png"
 ```
 
 ## Command Syntax
 
 ```bash
-cd <directory-with-image> && agy "Your prompt about <filename>"
+cd <directory-with-image> && agy -p "Your prompt about <filename>"
 ```
 
 **DO NOT** use absolute paths in the prompt - only the filename.
@@ -46,11 +46,11 @@ cd <directory-with-image> && agy "Your prompt about <filename>"
 
 ```bash
 # Good - analyzes visual content
-cd /tmp/agy-work && agy "Describe the content of screenshot.png"
-cd /tmp/agy-work && agy "What is shown in diagram.jpg?"
+cd /tmp/agy-work && agy -p "Describe the content of screenshot.png"
+cd /tmp/agy-work && agy -p "What is shown in diagram.jpg?"
 
 # Avoid - may return just "JPEG image"
-cd /tmp/agy-work && agy "Describe screenshot.png"
+cd /tmp/agy-work && agy -p "Describe screenshot.png"
 ```
 
 **Detail level:**
@@ -62,31 +62,31 @@ cd /tmp/agy-work && agy "Describe screenshot.png"
 ### Describe Screenshot
 
 ```bash
-cd /tmp/agy-work && agy "Describe what you see in screenshot.png"
+cd /tmp/agy-work && agy -p "Describe what you see in screenshot.png"
 ```
 
 ### Extract Text (OCR)
 
 ```bash
-cd /tmp/agy-work && agy "Extract all text from document.png"
+cd /tmp/agy-work && agy -p "Extract all text from document.png"
 ```
 
 ### Analyze Diagram
 
 ```bash
-cd /tmp/agy-work && agy "Explain the architecture shown in diagram.png"
+cd /tmp/agy-work && agy -p "Explain the architecture shown in diagram.png"
 ```
 
 ### Identify UI Elements
 
 ```bash
-cd /tmp/agy-work && agy "List all UI elements and their layout in mockup.png"
+cd /tmp/agy-work && agy -p "List all UI elements and their layout in mockup.png"
 ```
 
 ### Compare Images
 
 ```bash
-cd /tmp/agy-work && agy "Compare before.png and after.png - what changed?"
+cd /tmp/agy-work && agy -p "Compare before.png and after.png - what changed?"
 ```
 
 ## Output Formatting
@@ -94,15 +94,7 @@ cd /tmp/agy-work && agy "Compare before.png and after.png - what changed?"
 For clean, parseable output:
 
 ```bash
-cd /tmp/agy-work && agy "Describe logo.png" --output-format text
-```
-
-## Faster Execution
-
-Disable MCP servers for faster startup:
-
-```bash
-cd /tmp/agy-work && agy --allowed-mcp-server-names "" "Describe icon.png"
+cd /tmp/agy-work && agy -p "Describe logo.png" --output-format text
 ```
 
 ## Example Full Workflow
@@ -116,10 +108,10 @@ cp ~/Screenshots/error-dialog.png /tmp/agy-images/
 cp ~/Downloads/invoice.jpg /tmp/agy-images/
 
 # 3. Analyze first image
-cd /tmp/agy-images && agy "Describe the error shown in error-dialog.png"
+cd /tmp/agy-images && agy -p "Describe the error shown in error-dialog.png"
 
 # 4. Extract data from second image
-cd /tmp/agy-images && agy "Extract the invoice number, date, and total from invoice.jpg"
+cd /tmp/agy-images && agy -p "Extract the invoice number, date, and total from invoice.jpg"
 
 # 5. Clean up
 rm -rf /tmp/agy-images

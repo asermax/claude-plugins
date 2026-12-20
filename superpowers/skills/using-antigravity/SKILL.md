@@ -1,6 +1,6 @@
 ---
 name: using-antigravity
-description: Use when needing to analyze images (screenshots, diagrams, photos), analyze videos (screencasts, recordings), summarize YouTube videos, fetch and analyze web content, or perform web searches with Google. Antigravity CLI provides multimodal and web access capabilities Claude lacks natively. Do NOT use for tasks Claude can handle directly (text analysis, code review, file reading of text files).
+description: Use when needing to analyze images (screenshots, diagrams, photos), generate images from a prompt or a reference image, analyze videos (screencasts, recordings), summarize YouTube videos, fetch and analyze web content, or perform web searches with Google. Antigravity CLI provides multimodal and web access capabilities Claude lacks natively. Do NOT use for tasks Claude can handle directly (text analysis, code review, file reading of text files).
 ---
 
 # Using Antigravity CLI
@@ -10,10 +10,10 @@ description: Use when needing to analyze images (screenshots, diagrams, photos),
 ## Base Command Syntax
 
 ```bash
-agy --allowed-mcp-server-names "" [other-flags] "Your prompt here"
+agy [other-flags] -p "Your prompt here"
 ```
 
-**Always use `--allowed-mcp-server-names ""` to disable MCP servers for faster startup.**
+`-p` (`--print`) runs one prompt non-interactively and prints the response. A headless run cannot answer permission prompts: a tool call that needs one is denied and the run prints `no output produced`. Pass `--dangerously-skip-permissions` only for the use cases whose reference asks for it.
 
 ## Controlling Detail Level
 
@@ -31,6 +31,10 @@ Control the detail level of Antigravity's responses through your prompt wording:
 ### Image Analysis
 **When:** Analyze screenshots, diagrams, photos, or extract text from images
 **Read:** [references/image-analysis.md](references/image-analysis.md)
+
+### Image Generation
+**When:** Generate an image, or a variation of an existing image (reference sheets, turnarounds, concept art)
+**Read:** [references/image-generation.md](references/image-generation.md)
 
 ### Video Analysis
 **When:** Analyze local video files (screencasts, recordings, demos)

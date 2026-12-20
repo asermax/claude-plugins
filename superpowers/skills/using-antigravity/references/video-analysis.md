@@ -4,7 +4,7 @@ Use Antygravity CLI to analyze local video files. Antygravity can describe what 
 
 ## Critical Requirement
 
-**MUST use `--yolo` mode.** Video processing requires automatic tool approval.
+**MUST use `--dangerously-skip-permissions` mode.** Video processing requires automatic tool approval.
 
 **The video file MUST be in Antygravity's working directory.** Antygravity CLI can only access files within its current working directory or subdirectories.
 
@@ -12,7 +12,7 @@ Use Antygravity CLI to analyze local video files. Antygravity can describe what 
 
 1. **Copy video to temporary directory**
 2. **Navigate to that directory**
-3. **Run agy with `--yolo` and simple filename reference**
+3. **Run agy with `--dangerously-skip-permissions` and simple filename reference**
 
 ```bash
 # Create temp directory
@@ -22,13 +22,13 @@ mkdir -p /tmp/agy-work
 cp /path/to/your/video.webm /tmp/agy-work/
 
 # Navigate and analyze
-cd /tmp/agy-work && agy --allowed-mcp-server-names "" --yolo "Describe what happens in video.webm"
+cd /tmp/agy-work && agy --dangerously-skip-permissions -p "Describe what happens in video.webm"
 ```
 
 ## Command Syntax
 
 ```bash
-cd <directory-with-video> && agy --allowed-mcp-server-names "" --yolo "Your prompt about <filename>"
+cd <directory-with-video> && agy --dangerously-skip-permissions -p "Your prompt about <filename>"
 ```
 
 **DO NOT** use absolute paths in the prompt - only the filename.
@@ -45,11 +45,11 @@ cd <directory-with-video> && agy --allowed-mcp-server-names "" --yolo "Your prom
 
 ```bash
 # Good - analyzes video content
-cd /tmp/agy-work && agy --allowed-mcp-server-names "" --yolo "What happens in recording.webm?"
-cd /tmp/agy-work && agy --allowed-mcp-server-names "" --yolo "Describe the content of demo.mp4"
+cd /tmp/agy-work && agy --dangerously-skip-permissions -p "What happens in recording.webm?"
+cd /tmp/agy-work && agy --dangerously-skip-permissions -p "Describe the content of demo.mp4"
 
 # Also works
-cd /tmp/agy-work && agy --allowed-mcp-server-names "" --yolo "Describe what happens in screencast.webm"
+cd /tmp/agy-work && agy --dangerously-skip-permissions -p "Describe what happens in screencast.webm"
 ```
 
 **Detail level:**
@@ -61,31 +61,31 @@ cd /tmp/agy-work && agy --allowed-mcp-server-names "" --yolo "Describe what happ
 ### Describe Video Content
 
 ```bash
-cd /tmp/agy-work && agy --allowed-mcp-server-names "" --yolo "Describe what happens in screencast.webm"
+cd /tmp/agy-work && agy --dangerously-skip-permissions -p "Describe what happens in screencast.webm"
 ```
 
 ### Identify UI Interactions
 
 ```bash
-cd /tmp/agy-work && agy --allowed-mcp-server-names "" --yolo "List all the UI elements the user interacts with in demo.mp4"
+cd /tmp/agy-work && agy --dangerously-skip-permissions -p "List all the UI elements the user interacts with in demo.mp4"
 ```
 
 ### Extract Timeline
 
 ```bash
-cd /tmp/agy-work && agy --allowed-mcp-server-names "" --yolo "Create a timeline of what happens in tutorial.webm with timestamps"
+cd /tmp/agy-work && agy --dangerously-skip-permissions -p "Create a timeline of what happens in tutorial.webm with timestamps"
 ```
 
 ### Analyze User Flow
 
 ```bash
-cd /tmp/agy-work && agy --allowed-mcp-server-names "" --yolo "Describe the user workflow shown in usability-test.mov"
+cd /tmp/agy-work && agy --dangerously-skip-permissions -p "Describe the user workflow shown in usability-test.mov"
 ```
 
 ### Compare Videos
 
 ```bash
-cd /tmp/agy-work && agy --allowed-mcp-server-names "" --yolo "Compare before.webm and after.webm - what changed in the interface?"
+cd /tmp/agy-work && agy --dangerously-skip-permissions -p "Compare before.webm and after.webm - what changed in the interface?"
 ```
 
 ## Output Formatting
@@ -93,7 +93,7 @@ cd /tmp/agy-work && agy --allowed-mcp-server-names "" --yolo "Compare before.web
 For clean, parseable output:
 
 ```bash
-cd /tmp/agy-work && agy --allowed-mcp-server-names "" --yolo "Summarize recording.mp4" --output-format text
+cd /tmp/agy-work && agy --dangerously-skip-permissions -p "Summarize recording.mp4" --output-format text
 ```
 
 ## Example Full Workflow
@@ -106,10 +106,10 @@ mkdir -p /tmp/agy-videos
 cp ~/Screencasts/feature-demo.webm /tmp/agy-videos/
 
 # 3. Analyze video
-cd /tmp/agy-videos && agy --allowed-mcp-server-names "" --yolo "Describe what happens in feature-demo.webm in detail" --output-format text
+cd /tmp/agy-videos && agy --dangerously-skip-permissions -p "Describe what happens in feature-demo.webm in detail" --output-format text
 
 # 4. Extract specific information
-cd /tmp/agy-videos && agy --allowed-mcp-server-names "" --yolo "From feature-demo.webm, list: 1) All buttons clicked, 2) All forms filled, 3) All pages navigated to"
+cd /tmp/agy-videos && agy --dangerously-skip-permissions -p "From feature-demo.webm, list: 1) All buttons clicked, 2) All forms filled, 3) All pages navigated to"
 
 # 5. Clean up
 rm -rf /tmp/agy-videos
@@ -121,7 +121,7 @@ rm -rf /tmp/agy-videos
 2. **Use --output-format text** - For cleaner output when parsing results
 3. **Request structured output** - Ask for timelines, lists, or step-by-step breakdowns
 4. **Keep videos short** - Shorter clips provide more accurate analysis
-5. **Always use --yolo** - Required for video processing
+5. **Always use --dangerously-skip-permissions** - Required for video processing
 
 ## Limitations
 
@@ -137,4 +137,4 @@ rm -rf /tmp/agy-videos
 | File in working directory | URL to YouTube |
 | Analyzes actual video frames | Accesses page metadata/description |
 | Use for screencasts, recordings | Use for online video content |
-| `agy --yolo "Describe video.mp4"` | `agy --yolo "Summarize https://youtube.com/..."` |
+| `agy --dangerously-skip-permissions -p "Describe video.mp4"` | `agy --dangerously-skip-permissions -p "Summarize https://youtube.com/..."` |

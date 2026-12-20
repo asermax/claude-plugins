@@ -4,12 +4,12 @@ Use Antygravity CLI to fetch and analyze content from any URL: articles, documen
 
 ## Critical Requirement
 
-**MUST use `--yolo` mode.** Web fetching requires web_fetch tool, which needs automatic approval via `--yolo`.
+**MUST use `--dangerously-skip-permissions` mode.** Web fetching requires web_fetch tool, which needs automatic approval via `--dangerously-skip-permissions`.
 
 ## Command Syntax
 
 ```bash
-agy --yolo "Your prompt about https://example.com/page"
+agy --dangerously-skip-permissions -p "Your prompt about https://example.com/page"
 ```
 
 ## Common Use Cases
@@ -17,31 +17,31 @@ agy --yolo "Your prompt about https://example.com/page"
 ### Summarize Article
 
 ```bash
-agy --yolo "Summarize this article: https://example.com/blog/post"
+agy --dangerously-skip-permissions -p "Summarize this article: https://example.com/blog/post"
 ```
 
 ### Extract Specific Information
 
 ```bash
-agy --yolo "From https://docs.example.com/api, extract all the authentication methods"
+agy --dangerously-skip-permissions -p "From https://docs.example.com/api, extract all the authentication methods"
 ```
 
 ### Analyze Documentation
 
 ```bash
-agy --yolo "What are the main features described at https://product.com/features?"
+agy --dangerously-skip-permissions -p "What are the main features described at https://product.com/features?"
 ```
 
 ### Compare Pages
 
 ```bash
-agy --yolo "Compare the approaches in https://blog1.com/article and https://blog2.com/article"
+agy --dangerously-skip-permissions -p "Compare the approaches in https://blog1.com/article and https://blog2.com/article"
 ```
 
 ### Research and Synthesis
 
 ```bash
-agy --yolo "Read these three articles and identify common themes: https://site1.com/a, https://site2.com/b, https://site3.com/c"
+agy --dangerously-skip-permissions -p "Read these three articles and identify common themes: https://site1.com/a, https://site2.com/b, https://site3.com/c"
 ```
 
 ## Output Formatting
@@ -49,15 +49,7 @@ agy --yolo "Read these three articles and identify common themes: https://site1.
 For clean, parseable output:
 
 ```bash
-agy --yolo "Summarize https://example.com/article" --output-format text
-```
-
-## Faster Execution
-
-Disable MCP servers for faster startup:
-
-```bash
-agy --yolo --allowed-mcp-server-names "" "Analyze https://example.com"
+agy --dangerously-skip-permissions -p "Summarize https://example.com/article" --output-format text
 ```
 
 ## What Antygravity Accesses
@@ -76,19 +68,19 @@ Works with any publicly accessible URL:
 
 ```bash
 # Blog posts
-agy --yolo "Summarize https://blog.example.com/my-post"
+agy --dangerously-skip-permissions -p "Summarize https://blog.example.com/my-post"
 
 # Documentation
-agy --yolo "Extract code examples from https://docs.lib.com/guide"
+agy --dangerously-skip-permissions -p "Extract code examples from https://docs.lib.com/guide"
 
 # News articles
-agy --yolo "What are the key points in https://news.com/article"
+agy --dangerously-skip-permissions -p "What are the key points in https://news.com/article"
 
 # Product pages
-agy --yolo "List features from https://product.com/pricing"
+agy --dangerously-skip-permissions -p "List features from https://product.com/pricing"
 
 # GitHub repositories
-agy --yolo "Summarize the README at https://github.com/user/repo"
+agy --dangerously-skip-permissions -p "Summarize the README at https://github.com/user/repo"
 ```
 
 ## Example Full Workflows
@@ -97,28 +89,28 @@ agy --yolo "Summarize the README at https://github.com/user/repo"
 
 ```bash
 # Collect information from multiple sources
-agy --yolo "Read these documentation pages and create a comparison table of their rate limits: https://api1.com/docs, https://api2.com/docs, https://api3.com/docs" --output-format text
+agy --dangerously-skip-permissions -p "Read these documentation pages and create a comparison table of their rate limits: https://api1.com/docs, https://api2.com/docs, https://api3.com/docs" --output-format text
 ```
 
 ### Documentation Extraction
 
 ```bash
 # Extract specific information
-agy --yolo "From https://framework.com/docs/config, extract all available configuration options and their default values"
+agy --dangerously-skip-permissions -p "From https://framework.com/docs/config, extract all available configuration options and their default values"
 ```
 
 ### Content Analysis
 
 ```bash
 # Analyze writing or content
-agy --yolo "Analyze the writing style and main arguments in https://blog.com/opinion-piece"
+agy --dangerously-skip-permissions -p "Analyze the writing style and main arguments in https://blog.com/opinion-piece"
 ```
 
 ### Quick Facts
 
 ```bash
 # Get quick answers
-agy --yolo "What is the release date mentioned at https://product.com/announcement?"
+agy --dangerously-skip-permissions -p "What is the release date mentioned at https://product.com/announcement?"
 ```
 
 ## Advanced Usage
@@ -126,19 +118,18 @@ agy --yolo "What is the release date mentioned at https://product.com/announceme
 ### Structured Extraction
 
 ```bash
-agy --yolo "From https://recipe.com/chocolate-cake, extract in JSON format: ingredients (list), prep time, cook time, difficulty level"
+agy --dangerously-skip-permissions -p "From https://recipe.com/chocolate-cake, extract in JSON format: ingredients (list), prep time, cook time, difficulty level"
 ```
 
 ### Multi-Step Analysis
 
 ```bash
 # First get overview
-agy --yolo "What are the main sections covered in https://guide.com/tutorial?"
+agy --dangerously-skip-permissions -p "What are the main sections covered in https://guide.com/tutorial?"
 
 # Then dive deeper
-agy --yolo "From https://guide.com/tutorial section 3, explain the authentication flow in detail"
+agy --dangerously-skip-permissions -p "From https://guide.com/tutorial section 3, explain the authentication flow in detail"
 ```
-
 
 ## Best Practices
 
@@ -161,6 +152,6 @@ agy --yolo "From https://guide.com/tutorial section 3, explain the authenticatio
 | Web Fetch | Web Search |
 |-----------|------------|
 | Fetches specific URL | Searches Google |
-| Needs `--yolo` | No special flags |
+| Needs `--dangerously-skip-permissions` | No special flags |
 | Analyzes exact page content | Finds and summarizes results |
 | Use when you have the URL | Use when you need to find information |

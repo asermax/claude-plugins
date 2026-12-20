@@ -4,12 +4,12 @@ Use Antygravity CLI to summarize YouTube videos, extract key points, and get inf
 
 ## Critical Requirement
 
-**MUST use `--yolo` mode.** YouTube access requires web_fetch tool, which needs automatic approval via `--yolo`.
+**MUST use `--dangerously-skip-permissions` mode.** YouTube access requires web_fetch tool, which needs automatic approval via `--dangerously-skip-permissions`.
 
 ## Command Syntax
 
 ```bash
-agy --yolo "Your prompt about https://youtube.com/watch?v=VIDEO_ID"
+agy --dangerously-skip-permissions -p "Your prompt about https://youtube.com/watch?v=VIDEO_ID"
 ```
 
 ## Common Use Cases
@@ -17,31 +17,31 @@ agy --yolo "Your prompt about https://youtube.com/watch?v=VIDEO_ID"
 ### Summarize Video
 
 ```bash
-agy --yolo "Summarize this YouTube video: https://youtube.com/watch?v=dQw4w9WgXcQ"
+agy --dangerously-skip-permissions -p "Summarize this YouTube video: https://youtube.com/watch?v=dQw4w9WgXcQ"
 ```
 
 ### Extract Key Points
 
 ```bash
-agy --yolo "List the main points from https://youtube.com/watch?v=abc123"
+agy --dangerously-skip-permissions -p "List the main points from https://youtube.com/watch?v=abc123"
 ```
 
 ### Get Specific Information
 
 ```bash
-agy --yolo "What is the main thesis of the video at https://youtube.com/watch?v=xyz789?"
+agy --dangerously-skip-permissions -p "What is the main thesis of the video at https://youtube.com/watch?v=xyz789?"
 ```
 
 ### Technical Content
 
 ```bash
-agy --yolo "Summarize the tutorial at https://youtube.com/watch?v=tutorial123 and list the steps covered"
+agy --dangerously-skip-permissions -p "Summarize the tutorial at https://youtube.com/watch?v=tutorial123 and list the steps covered"
 ```
 
 ### Compare Videos
 
 ```bash
-agy --yolo "Compare these two videos: https://youtube.com/watch?v=vid1 and https://youtube.com/watch?v=vid2"
+agy --dangerously-skip-permissions -p "Compare these two videos: https://youtube.com/watch?v=vid1 and https://youtube.com/watch?v=vid2"
 ```
 
 ## Output Formatting
@@ -49,15 +49,7 @@ agy --yolo "Compare these two videos: https://youtube.com/watch?v=vid1 and https
 For clean, parseable output:
 
 ```bash
-agy --yolo "Summarize https://youtube.com/watch?v=abc" --output-format text
-```
-
-## Faster Execution
-
-Disable MCP servers for faster startup:
-
-```bash
-agy --yolo --allowed-mcp-server-names "" "Summarize https://youtube.com/watch?v=abc"
+agy --dangerously-skip-permissions -p "Summarize https://youtube.com/watch?v=abc" --output-format text
 ```
 
 ## What Antygravity Accesses
@@ -82,10 +74,10 @@ Antygravity **cannot provide video transcriptions** with timestamps. It only acc
 
 ```bash
 # Works - uses available metadata
-agy --yolo "Summarize https://youtube.com/watch?v=abc"
+agy --dangerously-skip-permissions -p "Summarize https://youtube.com/watch?v=abc"
 
 # Does NOT work - cannot transcribe
-agy --yolo "Give me a transcription with timestamps of https://youtube.com/watch?v=abc"
+agy --dangerously-skip-permissions -p "Give me a transcription with timestamps of https://youtube.com/watch?v=abc"
 ```
 
 ## URL Formats Supported
@@ -107,15 +99,14 @@ https://m.youtube.com/watch?v=VIDEO_ID
 
 ```bash
 # Get quick summary
-agy --yolo "Give me a 2-sentence summary of https://youtube.com/watch?v=abc123"
+agy --dangerously-skip-permissions -p "Give me a 2-sentence summary of https://youtube.com/watch?v=abc123"
 
 # Extract detailed information
-agy --yolo "From https://youtube.com/watch?v=tutorial456, extract: 1) main topic, 2) key tools mentioned, 3) target audience" --output-format text
+agy --dangerously-skip-permissions -p "From https://youtube.com/watch?v=tutorial456, extract: 1) main topic, 2) key tools mentioned, 3) target audience" --output-format text
 
 # Research workflow
-agy --yolo "I'm researching JavaScript frameworks. Summarize these videos and identify common themes: https://youtube.com/watch?v=react123, https://youtube.com/watch?v=vue456, https://youtube.com/watch?v=angular789"
+agy --dangerously-skip-permissions -p "I'm researching JavaScript frameworks. Summarize these videos and identify common themes: https://youtube.com/watch?v=react123, https://youtube.com/watch?v=vue456, https://youtube.com/watch?v=angular789"
 ```
-
 
 ## Best Practices
 

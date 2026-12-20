@@ -20,16 +20,13 @@ Data models, database schemas and model changes: entities, their fields and the 
   A solid line (`--`) is an identifying relationship; a dashed line (`..`) is a non-identifying one.
 - **Attributes** go in a block after the entity: `type name key "comment"`. Keys are `PK`, `FK`, `UK`, combined with a comma: `PK, FK`. Comments are double-quoted and cannot contain double quotes.
 - **No `%%` comments.** The validator rejects them in an ER diagram.
-- **Enums**: draw each enum as its own entity named in UPPER_SNAKE after the enum type, with one attribute row per valid value written as `enum <value>`. The field that uses the enum keeps the type `enum`, with the enum type as its comment (`enum status "OrderStatus"`). The field's entity links to the enum entity with `}o--||`, labelled with the field name.
+- **Enums**: draw each enum as its own entity with no attribute block, and give it a label that holds the enum type and its values: `ORDER_STATUS["OrderStatus<pending|confirmed|cancelled>"]`. The id stays in UPPER_SNAKE after the enum type; the label is what the box shows. The field that uses the enum keeps the type `enum`, with the enum type as its comment (`enum status "OrderStatus"`), and `, nullable` after it when the field can be empty. The field's entity links to the enum entity with `}o--||` (`}o--o|` for a nullable field), labelled with the field name. Do not write one row per value: rows make the enum read as a table.
 
   ```
   ORDER }o--|| ORDER_STATUS : "status"
+  ORDER_STATUS["OrderStatus<pending|confirmed|cancelled>"]
   ORDER {
       enum status "OrderStatus"
-  }
-  ORDER_STATUS {
-      enum pending
-      enum confirmed
   }
   ```
 

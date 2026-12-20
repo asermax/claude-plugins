@@ -20,13 +20,14 @@ It does not cover how a value gets there, who reads it or what happens when the 
 
 A partial ER diagram: the entities the change touches, with only the new or altered fields on entities that already exist and the full field list on entities the change creates. Relations appear when a new entity is involved. Field comments carry nullability, not key lists. The prose says which entities already existed and which the change creates.
 
-Each enum gets its own entity listing its valid values, even though the enum is not a table. Name the entity after the enum in UPPER_SNAKE, such as `ORDER_STATUS`, and write one attribute row per value as `enum <value>`. Link the entity that uses the enum to it with `}o--||`, labelled with the field name. The field keeps the type `enum`, and its comment names the enum type, such as `"OrderStatus"`.
+Each enum gets its own entity with no attribute block, labelled with the enum type and its values, such as `ORDER_STATUS["OrderStatus<pending|confirmed|cancelled>"]`, so it reads as a list of values and not as a table. Link the entity that uses the enum to it with `}o--||`, or `}o--o|` when the field is nullable, labelled with the field name. The field keeps the type `enum`, and its comment names the enum type, such as `"OrderStatus"`, followed by `, nullable` when it can be empty.
 
 ```mermaid
 erDiagram
     direction LR
     ORDER ||--o{ ORDER_NOTE : has
     ORDER }o--|| ORDER_STATUS : "status"
+    ORDER_STATUS["OrderStatus<pending|confirmed|cancelled>"]
     ORDER {
         json attribution "nullable"
         datetime confirmed_at "nullable"
@@ -38,11 +39,6 @@ erDiagram
         string author
         text body
         datetime created_at
-    }
-    ORDER_STATUS {
-        enum pending
-        enum confirmed
-        enum cancelled
     }
 ```
 

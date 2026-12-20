@@ -1,6 +1,6 @@
 {
   "name": "superpowers",
-  "version": "5.4.0",
+  "version": "5.4.1",
   "description": "Curated skills for browser automation, documentation lookup, diagrams, writing, terminal orchestration, Blender and tear tests, plus the situation-state and code-directive commands",
   "author": {
     "name": "Agustin Carrasco"

@@ -19,6 +19,9 @@ The plugin includes the following skills:
 ### Browser Automation
 - **agent-browser**: Browser automation CLI for web testing, form filling, screenshots, and data extraction
 
+### Testing
+- **tear**: Property-based and model-based tests with the `tear` CLI, failures shrunk to a minimal case and replayed from a token. A discovery stub that loads the guide the installed CLI prints with `tear skill`
+
 ### Diagrams and Rendering
 - **mermaid**: Choose, write, style and validate mermaid diagrams, with a chart-selection table, a default shape and colour palette, a diff convention for drawing today and a change in one diagram, and a bundled validator that renders with [pele](https://pele.run)
 - **show-markdown**: Render markdown content in the browser with styling

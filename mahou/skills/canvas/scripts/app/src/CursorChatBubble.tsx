@@ -81,6 +81,16 @@ const ChatInput = () => {
     if (element == null) return
 
     const onKeyDown = (event: KeyboardEvent) => {
+      // Ctrl+U clears the message and keeps the chat open, as it clears a line in a terminal; taking it here also keeps
+      // Chrome from opening the page source
+      if (event.key.toLowerCase() === 'u' && (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey) {
+        event.preventDefault()
+        event.stopPropagation()
+        setValue('')
+        editor.updateInstanceState({ chatMessage: '' })
+        return
+      }
+
       if (event.key === 'Escape') {
         event.preventDefault()
         event.stopPropagation()
@@ -128,7 +138,7 @@ const ChatInput = () => {
 
 // Replaces tldraw's cursor chat, which cuts the message at 64 characters on one line, closes the chat after 5 seconds
 // without typing and keeps it open on Enter. This one has no length limit, wraps at 80 characters, takes line breaks
-// with Shift+Enter, stays open until Enter or a click elsewhere sends it or Escape cancels it, and shows the sent
+// with Shift+Enter, stays open until Enter or a click elsewhere sends it or Escape cancels it, clears with Ctrl+U, and shows the sent
 // message for 5 seconds
 export const CursorChatBubble = track(() => {
   const editor = useEditor()

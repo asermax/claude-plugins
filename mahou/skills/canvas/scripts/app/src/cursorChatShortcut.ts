@@ -1,10 +1,5 @@
 import type { Editor } from 'tldraw'
-
-const isTyping = (editor: Editor) => {
-  const active = document.activeElement as HTMLElement | null
-
-  return editor.getEditingShapeId() != null || editor.getInstanceState().isChatting || active?.isContentEditable === true || active?.tagName === 'INPUT' || active?.tagName === 'TEXTAREA'
-}
+import { isTyping } from './isTyping'
 
 // tldraw binds cursor chat to the physical "/" key of a US layout, so on layouts where "/" is Shift+7 the shortcut never
 // fires. This listener matches the character typed instead, so "/" opens cursor chat on any layout

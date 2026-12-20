@@ -71,7 +71,7 @@ That repo holds more skills than these two. Ignore the rest — the collection i
 `cursor/plugins` is a monorepo of Cursor plugins, and `pstack` alone ships around forty skills (the `principle-*` family, `tdd`, `architect`, `why`, `swarm`, and more), plus other plugins at the repo root. Only `unslop` and `statechart` are tracked. Ignore everything else unless the user asks for a specific skill by name.
 
 **Plugin-specific skills with no upstream — never touch these during sync:**
-- `using-live-documentation`, `self-maintaining-claude-md`, `using-antigravity`, `agent-communication`, `financial-summary`, `using-code-directives`, `mermaid`, `show-markdown`
+- `using-live-documentation`, `self-maintaining-claude-md`, `using-antigravity`, `agent-communication`, `financial-summary`, `using-code-directives`, `mermaid`, `show-markdown`, `baku`, `tear` (the last two are discovery stubs over installed CLIs, whose guides ship with the CLI)
 
 ## Step 3 — Identify what actually changed
 
@@ -195,7 +195,7 @@ rm -rf ~/workspace/asermax/claude-plugins/superpowers/skills/agent-browser/refer
        ~/workspace/asermax/claude-plugins/superpowers/skills/agent-browser/templates
 ```
 
-Direct copy, verbatim. The plugin copy carries no local changes (a local herdr section was dropped 2026-11-14).
+Copy it, then delete the `hidden: true` line from the frontmatter: neither Claude Code nor pi reads that field (Claude Code hides a skill with `user-invocable: false`). That line is the only local change; a local herdr section was dropped 2026-11-14.
 
 ```bash
 cp ~/workspace/random/agent-browser/skills/agent-browser/SKILL.md \
@@ -239,9 +239,9 @@ Since the 2026-11-29 sync upstream writes every rule as a one-line imperative, w
 
 Two upstream rules carry a local sentence. 16 adds that a slogan lead-in ("**Shapes say what a thing is.**") falls outside its exemption for bold lead-ins, and 32 adds artifacts that talk (a shape, label or test that "says" or "shows" something to state a rule) next to personified code. When upstream rewrites either rule, take upstream's wording and add the local sentence back; when upstream's wording already covers it, drop the local sentence and tell the user.
 
-34, 35, 36 and 38 mirror the `# Writing style` section of the user's global `~/.claude/CLAUDE.md`, so they should move together. If upstream ever grows its own version of one, drop the local copy and keep upstream's, then tell the user so they can align that section. This already happened once: a local "Mannered prose" pattern was retired in 2026-09 when upstream added its own 32 with the same intent.
+34, 35, 36, 38 and 39 mirror the `# Writing style` section of the user's global `~/.claude/CLAUDE.md`, so they should move together. If upstream ever grows its own version of one, drop the local copy and keep upstream's, then tell the user so they can align that section. This already happened once: a local "Mannered prose" pattern was retired in 2026-09 when upstream added its own 32 with the same intent.
 
-Two more local blocks sit above the patterns. `## Process` is rewritten: upstream's three steps are scan, rewrite and self-audit, while the local one runs rounds, each one a fresh opus agent over every document in the pass, verified and applied before the next starts. `## How to scan` follows it and has no upstream counterpart at all; it carries the round loop, the agent prompt and the between-rounds verification. An earlier local version of that section split the rules into an inline set and four subagent sweeps; it was replaced in 2026-09 because the sweeps asked about surface features and missed the sentences that restate or justify. If upstream ever adds a method section of its own, keep the local one and tell the user. The three local patterns, with that marketplace's own numbering, live in the Filadd marketplace's `plugins/docs/skills/unslop/SKILL.md` (its 30, 31 and 32 mirror the local 34, 35 and 36); a rule change here is a change there too. The two method blocks live in `plugins/docs/skills/doc-writing/SKILL.md` under `## Unslop Pass`; that copy repeats full-scan rounds until one finds nothing, where the local one runs two rounds and makes the second a verification of the first, so the methods differ and a change to one is a decision about the other.
+Two more local blocks sit above the patterns. `## Process` is rewritten: upstream's three steps are scan, rewrite and self-audit, while the local one runs rounds, each one a fresh opus agent over every document in the pass, verified and applied before the next starts. `## How to scan` follows it and has no upstream counterpart at all; it carries the round loop, the agent prompt and the between-rounds verification. An earlier local version of that section split the rules into an inline set and four subagent sweeps; it was replaced in 2026-09 because the sweeps asked about surface features and missed the sentences that restate or justify. If upstream ever adds a method section of its own, keep the local one and tell the user. The Filadd marketplace carries the same rules under the same numbers in `plugins/docs/skills/unslop/SKILL.md`, with one rule of its own on the free number 21 (no cutoff disclaimers) and without 17 and 18 (sentence case headings, decorative emojis), whose numbers stay free there; a rule change here is a change there too. The method lives in `plugins/docs/skills/unslop-pass/SKILL.md` with the same two rounds, so a change to one is a change to the other.
 
 Numbering is the thing most likely to collide. Upstream treats rule numbers as stable ids (removed rules leave gaps, they are never renumbered), so if upstream appends items the local patterns must be renumbered to stay last. Cross-references ride on that numbering and have to be repointed when a target moves: 35 refers to 16, 36 refers to 28, and `## How to scan` names the passive rule in its exclusions. Read the merged file end-to-end and check all of it.
 

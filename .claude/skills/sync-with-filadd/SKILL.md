@@ -130,7 +130,7 @@ git -C ~/workspace/filadd/cc-plugin-marketplace diff | grep '^+' | grep 'mahou'
 
 ## Step 4: Update the docs
 
-On the mahou side, update `mahou/README.md` and the mahou section of this repository's `CLAUDE.md` for every new skill and every change in what a skill does. Date the entry and do not say where the change came from. When an unslop rule changed, update the unslop entry under "Custom modifications" too. On the Filadd side, update `plugins/experimental-dev/CLAUDE.md` for a new skill.
+On the mahou side, update `mahou/README.md` and the mahou section of this repository's `CLAUDE.md` for a new skill or a change to a skill's one-line summary. Both keep a short summary per skill and point at its `SKILL.md`, so a change inside a skill needs no entry there, and neither carries dates or a change history. When an unslop rule changed, update the unslop entry under "Custom modifications" too. On the Filadd side, update `plugins/experimental-dev/CLAUDE.md` for a new skill.
 
 ## Step 5: Record and stop
 

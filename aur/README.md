@@ -1,15 +1,15 @@
 # aur
 
-AUR package management commands for building and maintaining Arch User Repository packages.
+AUR package management skills for building and maintaining Arch User Repository packages.
 
 ## Description
 
-This plugin provides commands for working with AUR (Arch User Repository) packages, including version bumping and package creation workflows.
+Skills for bumping an AUR package's version and scaffolding new packages.
 
-## Commands
+## Skills
 
-- `/bump-version` - Bump the AUR package version, update checksums, and commit
-- `/create-aur-package` - Create a new AUR package
+- [`bump-version`](skills/bump-version/SKILL.md): bump the package version, update checksums and `.SRCINFO`, commit and push
+- [`create-aur-package`](skills/create-aur-package/SKILL.md): scaffold a new AUR package
 
 ## Installation
 
@@ -31,6 +31,3 @@ This plugin provides commands for working with AUR (Arch User Repository) packag
 /plugin install ~/workspace/asermax/claude-plugins/aur
 ```
 
-## Version
-
-1.0.0
